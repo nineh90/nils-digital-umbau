@@ -5,7 +5,9 @@
 ])
 
 {{--
-    Browser-Fenster im Hero, in das man beim Scrollen hineinfliegt.
+    Laptop im Hero, in dessen Bildschirm man beim Scrollen hineinfliegt.
+    Das Unterteil mit Tastatur steht als eigenes Element daneben, weil es
+    nicht mitwächst.
 
     Verwandt mit <x-projektfenster>, aber für einen anderen Zweck gebaut: dort
     hat das Fenster die Größe seines Inhalts, hier ist es auf großen
@@ -59,6 +61,12 @@
             </div>
         @endforeach
     </div>
+
+    {{-- Der dunkle Displayrand mit Kamera, über dem Bild wie beim Smartphone:
+         so schneidet er das Bild ab, statt es zu verkleinern, und kann im Flug
+         einfach ausblenden. --}}
+    <span aria-hidden="true" class="flugfenster__rahmen"></span>
+    <span aria-hidden="true" class="flugfenster__kamera"></span>
 
     {{-- Am Ende des Flugs dunkelt die Seite ab und läuft nach unten in die
          Grundfläche aus – der Übergang in die Projekte darunter. --}}

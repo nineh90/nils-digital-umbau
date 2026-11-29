@@ -157,8 +157,12 @@
             @if ($heldenprojekte->isNotEmpty())
                 <div class="flug__geraete">
                     <div class="flug__geraete-buehne">
+                        <span aria-hidden="true" class="geraet-tisch"></span>
                         <x-flugfenster :projekte="$heldenprojekte" sofort class="flugfenster--laptop" />
-                        <span aria-hidden="true" class="geraet-sockel"></span>
+                        <span aria-hidden="true" class="laptop-unterteil">
+                            <span class="laptop-unterteil__tasten"></span>
+                            <span class="laptop-unterteil__feld"></span>
+                        </span>
                         <x-handyfenster :projekte="$heldenprojekte" />
                     </div>
                 </div>

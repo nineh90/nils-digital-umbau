@@ -507,23 +507,121 @@
     position: relative;
 }
 
-.geraet-sockel {
-    display: none;
+/*
+ * Der Tisch: eine dunkle Fläche hinter und unter den Geräten, deren
+ * Hinterkante als feine Lichtkante hinter dem Laptop verläuft. Zu den Seiten
+ * läuft sie aus, damit sie nicht wie ein Kasten auf der Seite liegt. Die
+ * beiden Schatten sitzen dort, wo Laptop und Telefon aufstehen; ihre Lage
+ * steht in --schatten-laptop und --schatten-handy, je nach Anordnung.
+ */
+.geraet-tisch {
+    --schatten-laptop: 44% 8%;
+    --schatten-handy: 86% 40%;
+    position: absolute;
+    inset: 52% -1.25rem -2rem;
+    border-top: 1px solid color-mix(in oklab, var(--color-text) 14%, transparent);
+    background:
+        radial-gradient(ellipse 34% 7% at var(--schatten-laptop), color-mix(in oklab, var(--color-fuss) 90%, transparent), transparent),
+        radial-gradient(ellipse 10% 5% at var(--schatten-handy), color-mix(in oklab, var(--color-fuss) 90%, transparent), transparent),
+        linear-gradient(to bottom, var(--color-karte), color-mix(in oklab, var(--color-karte) 0%, transparent) 90%);
+    mask-image: linear-gradient(to right, transparent, var(--color-text) 18%, var(--color-text) 82%, transparent);
+    pointer-events: none;
 }
 
-/* --- Laptop: Browserfenster mit der Desktop-Ansicht --- */
+/*
+ * Das Unterteil, leicht von oben gesehen: hinten am Scharnier so breit wie
+ * der Bildschirm, vorne breiter – das Trapez macht die Tiefe, ganz ohne
+ * 3D-Transform, also ohne dass sich jemand am Neigungswinkel stört. Unten
+ * die Vorderkante als dunklerer Streifen. Die Maße gehen alle von der
+ * Breite aus (aspect-ratio), damit das Unterteil zu jedem Bildschirm passt.
+ */
+.laptop-unterteil {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    margin-left: -6%;
+    aspect-ratio: 45 / 5.1;
+    clip-path: polygon(5.6% 0, 94.4% 0, 100% 88%, 99.4% 100%, 0.6% 100%, 0 88%);
+    background: linear-gradient(
+        to bottom,
+        var(--color-fuss) 0 3%,
+        color-mix(in oklab, var(--color-karte) 88%, var(--color-text)) 3%,
+        color-mix(in oklab, var(--color-karte) 80%, var(--color-text)) 88%,
+        var(--color-flaeche-2) 88%
+    );
+}
+
+/* Tastenfeld: dunkle Tasten, die Fugen in Unterteilfarbe darübergelegt.
+   --fuge hat eine Mindeststärke, sonst verschwimmen die Tasten im kleinen
+   Laptop auf dem Handy zu Balken. */
+.laptop-unterteil__tasten {
+    --fuge: max(1.5px, 0.2vw);
+    --unterteil: color-mix(in oklab, var(--color-karte) 84%, var(--color-text));
+    position: absolute;
+    top: 10%;
+    left: 9%;
+    right: 9%;
+    height: 42%;
+    clip-path: polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%);
+    background:
+        repeating-linear-gradient(to right, transparent 0 calc(100% / 15 - var(--fuge)), var(--unterteil) 0 calc(100% / 15)),
+        repeating-linear-gradient(to bottom, transparent 0 calc(100% / 5 - var(--fuge)), var(--unterteil) 0 calc(100% / 5)),
+        var(--color-fuss);
+}
+
+.laptop-unterteil__feld {
+    position: absolute;
+    top: 58%;
+    left: 37%;
+    width: 26%;
+    height: 24%;
+    border-radius: 0.2rem;
+    background: color-mix(in oklab, var(--color-karte) 76%, var(--color-text));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-text) 8%, transparent);
+}
+
+/* --- Laptop: Bildschirm mit der Desktop-Ansicht im Browser --- */
 .flugfenster {
     --ruhe: 1;
     --leiste: calc(2.25rem / var(--ruhe));
+    --rand: calc(0.6rem / var(--ruhe));
+    --kinn: calc(1rem / var(--ruhe));
     position: relative;
+    z-index: 1;
     width: 88%;
     overflow: hidden;
     aspect-ratio: 16 / 10;
-    border: calc(1px / var(--ruhe)) solid var(--color-linie);
-    border-radius: calc(0.75rem / var(--ruhe));
+    border: calc(1px / var(--ruhe)) solid color-mix(in oklab, var(--color-text) 16%, transparent);
+    border-radius: calc(1rem / var(--ruhe)) calc(1rem / var(--ruhe)) calc(0.25rem / var(--ruhe)) calc(0.25rem / var(--ruhe));
     background: var(--color-karte);
     box-shadow: 0 calc(1.5rem / var(--ruhe)) calc(3rem / var(--ruhe)) calc(-0.75rem / var(--ruhe))
         color-mix(in oklab, var(--color-fuss) 85%, transparent);
+}
+
+/* Der Displayrand, unten etwas breiter wie bei einem echten Gerät. Die feine
+   Innenlinie trennt ihn vom Bild. */
+.flugfenster__rahmen {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: solid var(--color-fuss);
+    border-width: var(--rand) var(--rand) var(--kinn);
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 calc(1px / var(--ruhe)) var(--color-linie);
+    pointer-events: none;
+}
+
+.flugfenster__kamera {
+    position: absolute;
+    top: calc(var(--rand) / 2);
+    left: 50%;
+    z-index: 2;
+    width: calc(0.3rem / var(--ruhe));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--color-text) 14%, var(--color-fuss));
+    translate: -50% -50%;
 }
 
 /* Alle Blätter liegen übereinander; die Höhe gibt das Gerät vor, nicht das
@@ -536,7 +634,7 @@
 
 .flugfenster__leiste {
     position: absolute;
-    inset: 0 0 auto;
+    inset: var(--rand) var(--rand) auto;
     z-index: 1;
     display: flex;
     align-items: center;
@@ -579,7 +677,7 @@
  */
 .flugfenster__bild {
     position: absolute;
-    top: var(--leiste);
+    top: calc(var(--rand) + var(--leiste));
     left: 0;
     width: 100%;
     height: 100%;
@@ -606,7 +704,7 @@
     container-type: inline-size;
     position: absolute;
     right: 0;
-    bottom: -14%;
+    bottom: -4%;
     z-index: 2;
     width: 27%;
     overflow: hidden;
@@ -707,40 +805,29 @@
     }
 
     /*
-     * Der Sockel sitzt unter der Unterkante des verkleinerten Laptops: die
-     * Mitte liegt bei 47 % der Höhe, die halbe Höhe sind 20 % – also bei 67 %.
-     * Etwas breiter als der Bildschirm, wie bei einem aufgeklappten Gerät.
+     * Das Unterteil setzt an der Unterkante des verkleinerten Bildschirms an:
+     * die Mitte liegt bei 47 % der Höhe, die halbe Höhe sind 20 % – also bei
+     * 67 %. Hinten 40vw breit wie der Bildschirm, vorne 45vw.
      */
-    .geraet-sockel {
+    .laptop-unterteil {
         position: absolute;
         top: 67%;
-        left: 47vw;
-        z-index: 1;
-        display: block;
-        width: 46vw;
-        height: 1.1vw;
-        border: 1px solid var(--color-linie);
-        border-radius: 0 0 1vw 1vw;
-        background: linear-gradient(var(--color-karte), var(--color-flaeche-2));
-        box-shadow: 0 1.25rem 2rem -1rem color-mix(in oklab, var(--color-fuss) 85%, transparent);
+        left: 47.5vw;
+        width: 45vw;
+        margin: 0;
     }
 
-    /* Die Mulde zum Aufklappen. */
-    .geraet-sockel::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 50%;
-        width: 6vw;
-        height: 0.35vw;
-        border-radius: 0 0 0.4vw 0.4vw;
-        background: var(--color-flaeche-2);
-        translate: -50% 0;
+    /* Die Tischkante verläuft hinter dem Laptop, die Fläche reicht bis an
+       den unteren Rand der Bühne. Nur rechts, der Text bleibt auf dem Grund. */
+    .geraet-tisch {
+        --schatten-laptop: 52% 30%;
+        --schatten-handy: 85% 52%;
+        inset: 58% 0 0 38vw;
     }
 
     .flug__geraete .handyfenster {
         right: 5vw;
-        bottom: 13%;
+        bottom: 15%;
         width: auto;
         height: 44%;
     }
@@ -773,7 +860,10 @@
         .flugfenster--laptop .flugfenster__leiste,
         .flugfenster--laptop .flugfenster__bild,
         .flugfenster--laptop .flugfenster__schleier,
-        .geraet-sockel,
+        .flugfenster--laptop .flugfenster__rahmen,
+        .flugfenster--laptop .flugfenster__kamera,
+        .laptop-unterteil,
+        .geraet-tisch,
         .flug__geraete .handyfenster {
             animation-timing-function: linear;
             animation-fill-mode: both;
@@ -791,9 +881,17 @@
             will-change: transform;
         }
 
-        .geraet-sockel {
+        .laptop-unterteil,
+        .geraet-tisch {
             animation-name: flug-sockel;
             animation-range: 0 35svh;
+        }
+
+        /* Der Displayrand geht, während das Bild den Bildschirm füllt. */
+        .flugfenster--laptop .flugfenster__rahmen,
+        .flugfenster--laptop .flugfenster__kamera {
+            animation-name: flug-ausblenden;
+            animation-range: 52svh 98svh;
         }
 
         .flug__geraete .handyfenster {
@@ -846,12 +944,28 @@
             overflow: clip;
         }
 
-        /* Der Laptop wird zum Beiwerk: links oben hinter dem Telefon. */
+        /* Der Laptop wird zum Beiwerk: links oben hinter dem Telefon. Sein
+           Unterteil setzt an der Bildschirmkante an (74vw × 10/16 = 46.25vw)
+           und ist vorne um ein Achtel breiter. */
         .flugfenster--laptop {
             position: absolute;
             top: 24%;
             left: 4vw;
             width: 74vw;
+        }
+
+        .laptop-unterteil {
+            position: absolute;
+            top: calc(24% + 46.25vw);
+            left: -0.6vw;
+            width: 83.25vw;
+            margin: 0;
+        }
+
+        .geraet-tisch {
+            --schatten-laptop: 43% 14%;
+            --schatten-handy: 70% 72%;
+            inset: calc(24% + 34vw) 0 0;
         }
 
         /*
@@ -869,6 +983,8 @@
         }
 
         .flugfenster--laptop,
+        .laptop-unterteil,
+        .geraet-tisch,
         .flug__geraete .handyfenster,
         .flug__geraete .handyfenster__rahmen,
         .flug__geraete .handyfenster__insel,
@@ -880,6 +996,16 @@
 
         .flugfenster--laptop {
             animation-name: flug-laptop-weg;
+            animation-range: contain 0% contain 45%;
+        }
+
+        .laptop-unterteil {
+            animation-name: flug-sockel;
+            animation-range: contain 0% contain 25%;
+        }
+
+        .geraet-tisch {
+            animation-name: flug-ausblenden;
             animation-range: contain 0% contain 45%;
         }
 
@@ -963,7 +1089,7 @@
 
 @keyframes flug-bild {
     to {
-        translate: 0 calc(var(--leiste) * -1);
+        translate: 0 calc((var(--rand) + var(--leiste)) * -1);
     }
 }
 
