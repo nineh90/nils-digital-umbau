@@ -3,14 +3,19 @@
 
     Enthält den zweiten sichtbaren Einstieg ins Ticketsystem – Kunden sollen
     den Zugang finden, ohne die Adresse zu kennen.
+
+    Auf dem Handy mittig: die Marke steht über die volle Breite, darunter
+    die beiden Linkspalten nebeneinander. Linksbündig untereinander hingen
+    vier kurze Blöcke an einer Kante, und rechts blieb die halbe Breite leer.
+    Ab sm wieder linksbündig, wie der Rest der Seite.
 --}}
 
 <footer class="mt-24 border-t border-linie bg-fuss">
-    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 text-center sm:text-left lg:grid-cols-4">
 
-        <div class="lg:col-span-2">
+        <div class="col-span-2">
             <p class="font-display text-lg">Nils-<span class="text-akzent">Digital</span></p>
-            <p class="mt-3 max-w-sm text-sm leading-relaxed text-text-leise">
+            <p class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-text-leise sm:mx-0">
                 KI-Automatisierung, Webentwicklung und individuelle Apps.
                 Du arbeitest direkt mit uns – feste Ansprechpartner, kurze Wege,
                 kein anonymes Support-Team.
@@ -55,7 +60,7 @@
     </div>
 
     <div class="border-t border-linie">
-        <p class="mx-auto max-w-6xl px-5 py-5 text-xs text-text-leise">
+        <p class="mx-auto max-w-6xl px-5 py-5 text-center text-xs text-text-leise sm:text-left">
             © {{ now()->year }} Nils-Digital · Nils Nehring · Ibbenbüren
         </p>
     </div>
