@@ -99,6 +99,16 @@ class ProjectForm
                         ->helperText('Ohne Bild erscheint das Projekt nicht im Hero der Startseite.')
                         ->columnSpanFull(),
 
+                    FileUpload::make('image_mobile')
+                        ->label('Screenshot Handy')
+                        ->image()
+                        ->disk('inhalte')
+                        ->directory('medien/projekte')
+                        ->visibility('public')
+                        ->imagePreviewHeight('220')
+                        ->helperText('Hochkant, so wie die Seite auf dem Handy aussieht – am besten 780 × 1688 Pixel. Auf dem Handy fliegt man im Hero in diesen Screenshot hinein; ohne ihn erscheint das Projekt dort nicht.')
+                        ->columnSpanFull(),
+
                     /*
                      * Das war ein Datei-Upload und dazu ein Pflichtfeld – in
                      * einer Spalte, die "cover" oder "contain" enthält. Beim

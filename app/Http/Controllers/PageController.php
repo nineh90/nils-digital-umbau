@@ -23,19 +23,19 @@ class PageController extends Controller
     {
         return view('seiten.start', [
             /*
-             * Drei statt sechs.
+             * Alle hervorgehobenen, höchstens sechs.
              *
-             * Die Startseite zeigt eine Auswahl, keinen Katalog – dafür gibt
-             * es /projekte. Sechs volle Karten wiederholen nur, was die
-             * Übersicht besser macht, und kosten viel Höhe; im Hero darüber
-             * stehen ohnehin schon zwei Projekte.
+             * Früher drei kleine Kacheln, seit November 2026 Bühnen: jedes
+             * Projekt bekommt fast eine Bildschirmhöhe, und sie schieben sich
+             * beim Scrollen übereinander. Bei drei war die Schau vorbei, bevor
+             * sie wirkte. Mehr als sechs Bildschirmhöhen Projekte wären
+             * dagegen ein Katalog – dafür gibt es /projekte.
              *
-             * Bewusst nicht "die neuesten": bei Referenzen ist das kein
-             * sinnvolles Kriterium – das beste Projekt ist selten das jüngste,
-             * und ein Fertigstellungsdatum gibt es gar nicht. Welche drei es
-             * sind, entscheidet die Redaktion über is_featured und position.
+             * Bewusst nicht "die neuesten": das beste Projekt ist selten das
+             * jüngste. Welche es sind, entscheidet die Redaktion über
+             * is_featured und position.
              */
-            'projekte' => Project::featured()->limit(3)->get(),
+            'projekte' => Project::featured()->limit(6)->get(),
 
             // Für den Link zur Übersicht. Wächst mit, während die Startseite
             // gleich hoch bleibt – die Zahl ist selbst ein Argument.

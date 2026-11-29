@@ -38,25 +38,33 @@
     :jsonld="$jsonld">
 
     {{--
-        Hero.
+        Hero: Flug in die Website.
 
         Rechts stehen echte Projekt-Screenshots in Browser-Rahmen statt eines
-        Stockfotos oder Platzhalters. Das ist der stärkste Inhalt, den die
-        Startseite hat: wer hier landet, fragt sich "kann der bauen, was ich
-        brauche?" – und ein laufendes Kundenprojekt beantwortet das besser als
-        jedes Motiv. Welche Projekte erscheinen, wechselt bei jedem Aufruf.
+        Stockfotos. Das ist der stärkste Inhalt, den die Startseite hat: wer
+        hier landet, fragt sich "kann der bauen, was ich brauche?" – und ein
+        laufendes Kundenprojekt beantwortet das besser als jedes Motiv.
+
+        Auf großen Bildschirmen bleibt die Bühne beim Scrollen stehen, und man
+        fliegt in das Fenster hinein, bis die Kundenseite den ganzen Bildschirm
+        füllt. Direkt darunter beginnen die Projekte. Wie das geht und wann es
+        nicht greift, steht in app.css unter „Flug in die Website"; ohne
+        Unterstützung ist der Hero einfach eine Bildschirmhöhe mit Text und
+        Fenster.
+
+        Auf dem Handy gibt es keinen Flug: dort steht ein Fenster unter dem
+        Text, wie bisher.
     --}}
-    <section class="relative overflow-hidden border-b border-linie">
+    <section class="flug relative border-b border-linie">
+        <div class="flug__buehne relative overflow-hidden">
 
-        {{-- Zusätzlicher Lichtschein nur hier. Die durchlaufende
-             Hintergrundebene liegt bewusst schwächer; der Hero darf heller
-             sein, weil danach nichts mehr um Aufmerksamkeit konkurriert. --}}
-        <div aria-hidden="true"
-             class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(0,188,212,0.13),transparent_60%)]"></div>
+            {{-- Zusätzlicher Lichtschein nur hier. Die durchlaufende
+                 Hintergrundebene liegt bewusst schwächer; der Hero darf heller
+                 sein, weil danach nichts mehr um Aufmerksamkeit konkurriert. --}}
+            <div aria-hidden="true"
+                 class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(0,188,212,0.13),transparent_60%)]"></div>
 
-        <div class="relative mx-auto max-w-6xl px-5 py-20 sm:py-24 lg:py-28">
-            <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-
+            <div class="flug__inhalt relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
                 {{-- Der Hero trägt bewusst kein data-auftritt.
 
                      Alles über der Falz muss sofort dastehen: wer die Seite
@@ -69,7 +77,7 @@
                      sonst an einer Kante, die darunter nichts mehr aufgreift.
                      Ab sm läuft die Spalte neben oder über dem Projektfenster
                      und wird wieder linksbündig. --}}
-                <div class="text-center sm:text-left">
+                <div class="flug__text text-center sm:text-left">
                     <p class="heroauftritt font-mono text-xs tracking-[0.2em] text-akzent uppercase">
                         {{-- Zwei Gruppen statt eines durchlaufenden Satzes: auf
                              schmalen Geräten bricht die Zeile sonst nach
@@ -139,74 +147,109 @@
                     @endif
                 </div>
 
-                @if ($heldenprojekte->isNotEmpty())
-                    <div class="relative">
-                        <div aria-hidden="true"
-                             class="absolute -inset-8 -z-10 bg-[radial-gradient(circle,rgba(0,188,212,0.18),transparent_65%)]"></div>
-
-                        {{-- Die beiden Fenster sind je 88% breit und das
-                             zweite um 12% eingerückt: zusammen genau 100%. So
-                             überlappen sie sichtbar, ohne aus der Spalte zu
-                             laufen.
-
-                             Die Rechnung gilt aber erst, sobald das zweite
-                             Fenster da ist. Darunter steht das erste allein –
-                             die 12% waren dann nur eine Lücke an der rechten
-                             Kante. Bis sm nimmt es deshalb die volle Breite. --}}
-                        {{-- Beide Fenster blättern durch dieselbe Liste,
-                             das hintere um die halbe Runde versetzt. Dadurch
-                             zeigen sie nie dasselbe Projekt, und es genügt
-                             eine Abfrage statt zweier, die sich gegenseitig
-                             ausschließen müssten.
-
-                             Nur das allererste Bild lädt sofort: es ist das
-                             größte Element im ersten Blickfeld. Die übrigen
-                             kommen nach, sie werden erst Sekunden später
-                             gebraucht. --}}
-                        @php
-                            $anzahl = $heldenprojekte->count();
-                            $versatz = intdiv($anzahl, 2);
-                        @endphp
-
-                        <div class="mx-auto max-w-lg">
-                            <div class="heldenstapel heldenstapel--{{ $anzahl }} w-full sm:w-[88%]"
-                                 style="--takt: 5s; --anzahl: {{ $anzahl }}">
-                                @foreach ($heldenprojekte as $i => $projekt)
-                                    <div class="heldenstapel__blatt" style="--stelle: {{ $i }}">
-                                        <x-projektfenster :projekt="$projekt" neigung="-2" :sofort="$i === 0" />
-                                    </div>
-                                @endforeach
-                            </div>
-
-                            {{-- Das zweite Fenster macht aus einem Bild eine
-                                 Auswahl. Auf schmalen Geräten fällt es weg:
-                                 dort stünden zwei versetzte Fenster
-                                 übereinander nur im Weg. --}}
-                            @if ($anzahl > 1)
-                                <div class="heldenstapel heldenstapel--{{ $anzahl }} relative -mt-14 ml-[12%] hidden w-[88%] sm:block"
-                                     style="--takt: 5s; --anzahl: {{ $anzahl }}">
-                                    @foreach ($heldenprojekte as $i => $projekt)
-                                        {{-- Der Versatz steckt in der Stelle und nicht in
-                                             einer eigenen Variablen: nur so bleibt der
-                                             Verzug für jedes Blatt negativ. Ein positiver
-                                             hieße, dass die Animation noch gar nicht
-                                             begonnen hat – das Blatt zeigt dann seinen
-                                             Ruhezustand und ist sichtbar, obwohl schon ein
-                                             anderes läuft. --}}
-                                        <div class="heldenstapel__blatt"
-                                             style="--stelle: {{ ($i + $versatz) % $anzahl }}">
-                                            <x-projektfenster :projekt="$projekt" neigung="2" />
-                                        </div>
-                                    @endforeach
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                @endif
-
             </div>
+
+            {{-- Beide Fenster blättern durch dieselbe Liste, das zweite um die
+                 halbe Runde versetzt – so zeigen sie nie dasselbe Projekt, und
+                 es genügt eine Abfrage. Das zweite gibt es erst auf großen
+                 Bildschirmen: auf dem Handy stünde es nur im Weg. --}}
+            @if ($heldenprojekte->isNotEmpty())
+                <div class="flug__fenster">
+                    @if ($heldenprojekte->count() > 1)
+                        <x-flugfenster :projekte="$heldenprojekte"
+                                       :versatz="intdiv($heldenprojekte->count(), 2)"
+                                       class="flugfenster--neben"
+                                       aria-hidden="true" />
+                    @endif
+                    <x-flugfenster :projekte="$heldenprojekte" sofort class="flugfenster--haupt" />
+                </div>
+            @endif
+
         </div>
     </section>
+
+    @if ($projekte->isNotEmpty())
+        {{--
+            Referenzen als Bühnen.
+
+            Steht direkt unter dem Hero: man ist gerade in eine Kundenseite
+            hineingeflogen, und hier geht es mit den Projekten weiter. Jedes
+            hervorgehobene Projekt bekommt fast eine Bildschirmhöhe; auf großen
+            Bildschirmen schiebt sich beim Scrollen das nächste über das
+            vorige, das dabei zurücktritt (app.css, „Projekt-Bühnen").
+
+            Welche Projekte hier stehen, entscheidet die Redaktion über
+            is_featured und position – keine Zufallsauswahl: wer Referenzen
+            liest, prüft Bandbreite, und Suchmaschinen sollen bei jedem Besuch
+            dieselbe Seite sehen. Das Wechselnde steht oben im Hero.
+
+            Es gibt keine Beschriftung wie „Projekt ansehen": die ganze Bühne
+            ist der Link, der Titel trägt ihn, und der Pfeil zeigt es an. So
+            steht hier nichts, was nicht aus der Redaktion kommt.
+        --}}
+        <section class="border-b border-linie py-20 sm:py-24" aria-labelledby="referenzen">
+            <div class="mx-auto max-w-6xl px-5">
+                <div class="flex flex-wrap items-end justify-between gap-4" data-auftritt="0">
+                    <div>
+                        <p class="font-mono text-xs tracking-[0.2em] text-akzent uppercase">Referenzen</p>
+                        <h2 id="referenzen" class="mt-3 text-2xl sm:text-3xl">Unsere Projekte</h2>
+                    </div>
+                    <a href="{{ route('projekte') }}"
+                       class="group inline-flex items-center gap-2 text-akzent hover:underline">
+                        Alle {{ $projekteGesamt }} Projekte ansehen
+                        <x-symbol name="pfeil-rechts" klasse="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </a>
+                </div>
+
+                <ol class="buehnen mt-12" style="--anzahl: {{ $projekte->count() }}">
+                    @foreach ($projekte as $i => $projekt)
+                        <li class="buehne" style="--stelle: {{ $i }}" data-auftritt="0">
+                            <article class="buehne__karte group">
+                                @if ($projekt->image)
+                                    <div class="buehne__bild">
+                                        <x-projektfenster :projekt="$projekt" />
+                                    </div>
+                                @endif
+
+                                <div class="buehne__text">
+                                    @if ($projekt->type)
+                                        <p class="mb-4 font-mono text-xs tracking-[0.2em] text-akzent uppercase">
+                                            {{ $projekt->type }}
+                                        </p>
+                                    @endif
+
+                                    <h3 class=" text-3xl leading-tight lg:text-4xl">
+                                        <a href="{{ route('projekte.show', $projekt) }}"
+                                           class="transition-colors group-hover:text-akzent">
+                                            <span class="absolute inset-0 z-10"></span>
+                                            {{ $projekt->title }}
+                                        </a>
+                                    </h3>
+
+                                    <p class="mt-4 line-clamp-5 leading-relaxed text-text-leise">
+                                        {{ $projekt->description }}
+                                    </p>
+
+                                    @if ($projekt->tags)
+                                        <div class="mt-6 flex flex-wrap gap-1.5">
+                                            @foreach (array_slice($projekt->tags, 0, 4) as $tag)
+                                                <span class="rounded border border-linie px-2 py-0.5 text-xs text-text-leise">{{ $tag }}</span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+
+                                    <span aria-hidden="true"
+                                          class="mt-8 inline-flex h-12 w-12 items-center justify-center rounded-full border border-linie text-akzent transition-all duration-300 group-hover:translate-x-1 group-hover:border-akzent group-hover:bg-akzent group-hover:text-flaeche">
+                                        <x-symbol name="pfeil-rechts" klasse="h-5 w-5" />
+                                    </span>
+                                </div>
+                            </article>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+        </section>
+    @endif
 
     <div class="mx-auto max-w-6xl px-5">
 
@@ -224,7 +267,7 @@
                     <article data-auftritt="{{ $i }}"
                              class="group rounded-2xl border border-linie bg-karte/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-akzent/40 hover:bg-karte hover:shadow-xl hover:shadow-black/30">
                         <span class="inline-flex rounded-xl border border-linie bg-flaeche-2 p-3 text-akzent transition-colors group-hover:border-akzent/40">
-                            <x-symbol :name="$symbol" />
+                            <x-symbol :name="$symbol" zeichnen />
                         </span>
                         <h3 class="mt-4 text-lg">{{ $titel }}</h3>
                         <p class="mt-2 text-sm leading-relaxed text-text-leise">{{ $text }}</p>
@@ -239,39 +282,6 @@
             </a>
         </section>
 
-        @if ($projekte->isNotEmpty())
-            {{-- Aus der Datenbank, nicht mehr doppelt gepflegt: auf der alten
-                 Seite standen diese Karten hart in index.html und zusätzlich in
-                 projects.json – Startseite und Projektseite liefen deshalb
-                 zwangsläufig auseinander.
-
-                 Hier bewusst *keine* Zufallsauswahl wie bei den Stimmen: wer
-                 die Referenzen liest, prüft Bandbreite. Ein wechselndes
-                 Einzelprojekt beantwortet das nicht, und Suchmaschinen sähen
-                 bei jedem Besuch eine andere Seite. Das Wechselnde steht oben
-                 im Hero. --}}
-            <section class="border-t border-linie py-20 sm:py-24" aria-labelledby="referenzen">
-                <div class="flex flex-wrap items-end justify-between gap-4" data-auftritt="0">
-                    <div>
-                        <p class="font-mono text-xs tracking-[0.2em] text-akzent uppercase">Referenzen</p>
-                        <h2 id="referenzen" class="mt-3 text-2xl sm:text-3xl">Was wir gebaut haben</h2>
-                    </div>
-                    <a href="{{ route('projekte') }}"
-                       class="group inline-flex items-center gap-2 text-akzent hover:underline">
-                        Alle {{ $projekteGesamt }} Projekte ansehen
-                        <x-symbol name="pfeil-rechts" klasse="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </a>
-                </div>
-
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($projekte as $i => $projekt)
-                        <div data-auftritt="{{ $i }}">
-                            <x-projektkachel :projekt="$projekt" />
-                        </div>
-                    @endforeach
-                </div>
-            </section>
-        @endif
 
         @if ($stimmen->isNotEmpty())
             <section class="border-t border-linie py-20 sm:py-24" aria-labelledby="stimmen">
@@ -334,10 +344,18 @@
         @endif
 
         <section class="border-t border-linie py-20 sm:py-24">
+            {{-- Der Lichtschein wächst beim Hereinscrollen, zwei weitere
+                 Lichter ziehen sich von den Seiten zur Mitte und sammeln sich
+                 hinter der Überschrift. Alles in app.css unter
+                 „Schlussabschnitt sammelt das Licht"; ohne Unterstützung
+                 bleiben die beiden Lichter verborgen und der Kasten steht wie
+                 bisher. --}}
             <div data-auftritt="0"
-                 class="relative overflow-hidden rounded-2xl border border-akzent/25 bg-flaeche-2/80 p-10 text-center sm:p-14">
+                 class="schluss relative overflow-hidden rounded-2xl border border-akzent/25 bg-flaeche-2/80 p-10 text-center sm:p-14">
                 <div aria-hidden="true"
-                     class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,188,212,0.14),transparent_65%)]"></div>
+                     class="schluss__schein absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,188,212,0.14),transparent_65%)]"></div>
+                <div aria-hidden="true" class="schluss__licht schluss__licht--links"></div>
+                <div aria-hidden="true" class="schluss__licht schluss__licht--rechts"></div>
 
                 <div class="relative">
                     <h2 class="text-2xl sm:text-3xl">Erzählt uns von eurem Vorhaben</h2>

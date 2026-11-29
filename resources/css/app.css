@@ -459,6 +459,436 @@
 
 /*
  * ---------------------------------------------------------------------------
+ * Flug in die Website
+ * ---------------------------------------------------------------------------
+ *
+ * Der Hero bleibt auf großen Bildschirmen beim Scrollen stehen, und man
+ * fliegt in das Projektfenster hinein: es richtet sich aus seiner Neigung
+ * auf, wächst bis auf volle Bildschirmgröße, die Adresszeile verschwindet,
+ * und man steht mitten in der Kundenseite. Dann dunkelt sie ab, die Bühne
+ * gibt nach, und darunter beginnen die Projekte.
+ *
+ * Der Kniff: das Fenster ist auf großen Bildschirmen immer so groß wie die
+ * ganze Bühne und wird für den Ruhezustand nur verkleinert (--ruhe). Wachsen
+ * heißt dann, scale auf 1 zu bringen – reiner Compositor, kein Neusetzen.
+ * Andersherum, ein kleines Fenster auf Bildschirmgröße zu skalieren, ginge
+ * nicht: dafür müsste das Stylesheet zwei Längen durcheinander teilen.
+ * Leiste, Punkte und Schrift sind durch --ruhe geteilt, damit sie im
+ * Ruhezustand ihre gewohnte Größe haben.
+ *
+ * Drei Stufen, jede für sich vollständig:
+ *   Handy           Fenster unter dem Text, wie bisher. Kein Flug.
+ *   groß, ohne      Eine Bildschirmhöhe, Text links, Fenster rechts, still.
+ *   groß, mit       Der Flug. Nur mit Scroll-Zeitleisten, ohne Wunsch nach
+ *                   reduzierter Bewegung und ab 600px Fensterhöhe – darunter
+ *                   wäre die stehende Bühne enger als ihr Inhalt.
+ *
+ * Die Bilder sind 1200px breit. Bildschirmfüllend werden sie hochskaliert und
+ * etwas weich; deshalb dunkelt die Seite am Ende ab, bevor man genau
+ * hinsieht. Schärfere Screenshots in der Redaktion machen den Flug besser.
+ */
+
+/* --- Handy: Fenster im Fluss unter dem Text --- */
+.flug__fenster {
+    position: relative;
+    max-width: 32rem;
+    margin-inline: auto;
+    padding: 0 1.25rem 5rem;
+}
+
+.flugfenster {
+    --ruhe: 1;
+    --leiste: calc(2.25rem / var(--ruhe));
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: calc(1px / var(--ruhe)) solid var(--color-linie);
+    border-radius: calc(0.75rem / var(--ruhe));
+    background: var(--color-karte);
+    box-shadow: 0 calc(1.5rem / var(--ruhe)) calc(3rem / var(--ruhe)) calc(-0.75rem / var(--ruhe))
+        color-mix(in oklab, var(--color-fuss) 85%, transparent);
+}
+
+.flugfenster--neben {
+    display: none;
+}
+
+/* Alle Blätter liegen übereinander; die Höhe gibt hier das Fenster vor,
+   nicht das erste Blatt wie im Stapel sonst. */
+.flugfenster .heldenstapel__blatt {
+    position: absolute;
+    inset: 0;
+}
+
+.flugfenster__leiste {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: calc(0.5rem / var(--ruhe));
+    height: var(--leiste);
+    padding-inline: calc(0.75rem / var(--ruhe));
+    border-bottom: calc(1px / var(--ruhe)) solid var(--color-linie);
+    background: var(--color-flaeche-2);
+}
+
+.flugfenster__punkte {
+    display: flex;
+    flex-shrink: 0;
+    gap: calc(0.375rem / var(--ruhe));
+}
+
+.flugfenster__punkte span {
+    width: calc(0.625rem / var(--ruhe));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--color-text) 15%, transparent);
+}
+
+.flugfenster__adresse {
+    overflow: hidden;
+    padding: calc(0.125rem / var(--ruhe)) calc(0.5rem / var(--ruhe));
+    border-radius: calc(0.25rem / var(--ruhe));
+    background: color-mix(in oklab, var(--color-flaeche) 70%, transparent);
+    font-family: var(--font-mono);
+    font-size: calc(0.65rem / var(--ruhe));
+    color: var(--color-text-leise);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/*
+ * Das Bild beginnt unter der Leiste, ist aber volle Fensterhöhe hoch – unten
+ * schneidet das Fenster den Überstand ab. Verschwindet die Leiste im Flug,
+ * rutscht das Bild genau um ihre Höhe nach oben, und es bleibt kein Streifen.
+ */
+.flugfenster__bild {
+    position: absolute;
+    top: var(--leiste);
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.flugfenster__schleier {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-flaeche) 40%, transparent),
+        var(--color-flaeche) 92%
+    );
+}
+
+/* --- Groß: eine Bildschirmhöhe, Fenster rechts im Raum --- */
+@media (min-width: 1024px) {
+    .flug__buehne {
+        height: 100svh;
+        min-height: 38rem;
+    }
+
+    .flug__inhalt {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding-block: 0;
+    }
+
+    .flug__text {
+        position: relative;
+        z-index: 2;
+        max-width: 46%;
+    }
+
+    /* Klicks gehen durch die Fenster hindurch auf den Text darunter. */
+    .flug__fenster {
+        position: absolute;
+        inset: 0;
+        max-width: none;
+        padding: 0;
+        pointer-events: none;
+    }
+
+    .flugfenster {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+    }
+
+    /*
+     * Ruhezustand: auf 40 % verkleinert, nach rechts geschoben und um zwei
+     * Grad geneigt wie früher. Die Reihenfolge der Funktionen zählt – der
+     * Flug interpoliert Funktion für Funktion zum Gegenstück in den
+     * Keyframes.
+     *
+     * Keine Drehung im Raum mehr: rotateY machte aus den Fenstern Trapeze,
+     * und das sah im Stand nicht nach Tiefe aus, sondern schief.
+     */
+    /* Das Hauptfenster liegt vorn, das zweite dahinter. */
+    .flugfenster--haupt {
+        --ruhe: 0.4;
+        z-index: 1;
+        transform: translate(22vw, 2%) rotate(-2deg) scale(var(--ruhe));
+    }
+
+    /* Rechts unten hinter dem ersten, wie im alten Hero – und ganz im Bild. */
+    .flugfenster--neben {
+        --ruhe: 0.3;
+        display: block;
+        transform: translate(30vw, 20%) rotate(2deg) scale(var(--ruhe));
+    }
+}
+
+/* --- Groß, mit Scroll-Zeitleisten: der Flug --- */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        /*
+         * 250svh hoch, die Bühne darin klebt: anderthalb Bildschirmhöhen lang
+         * steht sie, während man scrollt. Diese Strecke ist der Flug.
+         *
+         * Die Zeitleiste ist die Scroll-Strecke der Seite, die Abschnitte
+         * stehen in svh auf genau diesen 150svh. view() am Abschnitt lief
+         * schon beim Aufschlagen an – der Text stand dann leicht verblasst da.
+         * Weil der Hero immer ganz oben steht, ist die Seitenposition hier
+         * dieselbe Aussage, nur verlässlich bei 0.
+         */
+        .flug {
+            height: 250svh;
+        }
+
+        .flug__buehne {
+            position: sticky;
+            top: 0;
+        }
+
+        .flug__text,
+        .flugfenster--haupt,
+        .flugfenster--neben,
+        .flugfenster--haupt .flugfenster__leiste,
+        .flugfenster--haupt .flugfenster__bild,
+        .flugfenster--haupt .flugfenster__schleier {
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: scroll(root block);
+        }
+
+        .flug__text {
+            animation-name: flug-text;
+            animation-range: 0 40svh;
+        }
+
+        .flugfenster--haupt {
+            animation-name: flug-haupt;
+            animation-range: 0 108svh;
+            will-change: transform;
+        }
+
+        .flugfenster--neben {
+            animation-name: flug-neben;
+            animation-range: 0 68svh;
+        }
+
+        .flugfenster--haupt .flugfenster__leiste {
+            animation-name: flug-leiste;
+            animation-range: 52svh 98svh;
+        }
+
+        .flugfenster--haupt .flugfenster__bild {
+            animation-name: flug-bild;
+            animation-range: 52svh 98svh;
+        }
+
+        .flugfenster--haupt .flugfenster__schleier {
+            animation-name: flug-schleier;
+            animation-range: 118svh 150svh;
+        }
+    }
+}
+
+@keyframes flug-text {
+    to {
+        opacity: 0;
+        translate: 0 -6rem;
+    }
+}
+
+@keyframes flug-haupt {
+    to {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        border-radius: 0;
+        border-color: transparent;
+    }
+}
+
+/* Das zweite Fenster fliegt rechts unten aus dem Bild – wie etwas, an dem
+   man vorbeifliegt. */
+@keyframes flug-neben {
+    to {
+        opacity: 0;
+        transform: translate(70vw, 80%) rotate(10deg) scale(0.3);
+    }
+}
+
+@keyframes flug-leiste {
+    to {
+        opacity: 0;
+        translate: 0 -100%;
+    }
+}
+
+@keyframes flug-bild {
+    to {
+        translate: 0 calc(var(--leiste) * -1);
+    }
+}
+
+@keyframes flug-schleier {
+    to {
+        opacity: 1;
+    }
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Projekt-Bühnen
+ * ---------------------------------------------------------------------------
+ *
+ * Jedes hervorgehobene Projekt bekommt eine große Karte. Auf großen
+ * Bildschirmen kleben sie nacheinander fest, jede ein Stück tiefer als die
+ * vorige, und die nächste schiebt sich darüber – ein Stapel, der beim
+ * Scrollen wächst. Die überdeckte Karte tritt dabei zurück und wird dunkler,
+ * damit der Blick bei der neuen bleibt.
+ *
+ * Das Festkleben ist position: sticky und funktioniert überall, auch bei
+ * reduzierter Bewegung – es ist Anordnung, keine Animation. Nur das
+ * Zurücktreten braucht Scroll-Zeitleisten. Auf dem Handy stehen die Karten
+ * einfach untereinander: eine Karte, die höher ist als der Bildschirm, würde
+ * sonst überdeckt, bevor man sie zu Ende gelesen hat.
+ */
+.buehnen {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.buehne__karte {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    overflow: hidden;
+    padding: 1.5rem;
+    border: 1px solid var(--color-linie);
+    border-radius: 1.5rem;
+    background: var(--color-karte);
+    transition: border-color 0.3s;
+}
+
+.buehne__karte:hover {
+    border-color: color-mix(in oklab, var(--color-akzent) 40%, transparent);
+}
+
+/* Die Abdunklung beim Zurücktreten. Über allem, auch über dem Link. */
+.buehne__karte::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--color-flaeche);
+}
+
+@media (min-width: 640px) {
+    .buehne__karte {
+        padding: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .buehne__karte {
+        grid-template-columns: 1.35fr 1fr;
+        align-items: center;
+        gap: 3rem;
+        min-height: min(68svh, 40rem);
+        padding: 2.5rem;
+    }
+}
+
+@media (min-width: 1024px) and (min-height: 680px) {
+    .buehnen {
+        gap: 0;
+    }
+
+    /*
+     * Jede Karte klebt 1,25rem tiefer als die vorige: so bleibt von jeder
+     * überdeckten ein Rand stehen, und man sieht den Stapel wachsen. Der
+     * Abstand unten ist die Strecke, die man scrollt, bevor die nächste kommt.
+     */
+    .buehne {
+        position: sticky;
+        top: calc(6rem + var(--stelle) * 1.25rem);
+        padding-bottom: 14svh;
+    }
+
+    /* Auch die letzte bekommt eine kurze Strecke: ohne sie zöge der ganze
+       Stapel weiter, im selben Moment, in dem sie oben ankommt. */
+    .buehne:last-child {
+        padding-bottom: 8svh;
+    }
+}
+
+@media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .buehnen {
+            view-timeline: --buehnen block;
+        }
+
+        /*
+         * Eine gemeinsame Zeitleiste für die ganze Liste, in so viele
+         * Abschnitte geteilt, wie es Karten gibt: Karte n tritt in genau dem
+         * Abschnitt zurück, in dem Karte n+1 über sie fährt. Die letzte hat
+         * keine Nachfolgerin und bleibt stehen.
+         */
+        .buehne:not(:last-child) .buehne__karte,
+        .buehne:not(:last-child) .buehne__karte::after {
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: --buehnen;
+            animation-range:
+                exit-crossing calc(var(--stelle) / var(--anzahl) * 100%)
+                exit-crossing calc((var(--stelle) + 1) / var(--anzahl) * 100%);
+        }
+
+        .buehne:not(:last-child) .buehne__karte {
+            transform-origin: 50% 0;
+            animation-name: buehne-zurueck;
+        }
+
+        .buehne:not(:last-child) .buehne__karte::after {
+            animation-name: buehne-dunkel;
+        }
+    }
+}
+
+@keyframes buehne-zurueck {
+    to {
+        scale: 0.93;
+    }
+}
+
+@keyframes buehne-dunkel {
+    to {
+        opacity: 0.55;
+    }
+}
+
+/*
+ * ---------------------------------------------------------------------------
  * Auftritt beim Scrollen
  * ---------------------------------------------------------------------------
  *
@@ -518,6 +948,55 @@
     opacity: 1;
     translate: none;
     scale: none;
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Symbole zeichnen sich
+ * ---------------------------------------------------------------------------
+ *
+ * Auf der Startseite ziehen sich die Strichzeichnungen in "Was wir machen"
+ * beim Auftritt selbst, Form für Form. Ein leises Detail, das zeigt, dass
+ * hier jemand gestaltet hat, ohne um Aufmerksamkeit zu konkurrieren.
+ *
+ * Ausgelöst wird es über dasselbe .ist-da wie der Auftritt der Kachel – kein
+ * zweiter Mechanismus, und ausgeblendet wird es beim Hinausscrollen genauso.
+ * Ohne JavaScript fehlt .js am <html>, die Regel greift nicht und das Symbol
+ * steht fertig da. Dasselbe, wenn app.js nicht ankommt: das Layout nimmt .js
+ * dann nach zwei Sekunden zurück.
+ *
+ * Jede Form ist über pathLength="1" genau eins lang (siehe <x-symbol>), ein
+ * Strichmuster von 1 mit Versatz 1 versteckt sie also vollständig. Die
+ * Deckkraft läuft kurz mit, weil runde Linienenden sonst an der Startstelle
+ * einen Punkt stehen lassen, bevor die Linie losläuft.
+ *
+ * stroke-dashoffset ist keine Compositor-Eigenschaft, kostet aber bei einem
+ * 24-Pixel-Symbol nichts Messbares.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-auftritt] .symbol--zeichnen > * {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        opacity: 0;
+        transition:
+            stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1),
+            opacity 0.2s linear;
+        transition-delay: calc(var(--auftritt-verzug, 0ms) + 250ms);
+    }
+
+    /* Nacheinander statt gleichzeitig: erst der Rahmen, dann das Innere. */
+    .js [data-auftritt] .symbol--zeichnen > :nth-child(2) {
+        transition-delay: calc(var(--auftritt-verzug, 0ms) + 500ms);
+    }
+
+    .js [data-auftritt] .symbol--zeichnen > :nth-child(n + 3) {
+        transition-delay: calc(var(--auftritt-verzug, 0ms) + 750ms);
+    }
+
+    .js [data-auftritt].ist-da .symbol--zeichnen > * {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
 }
 
 /*
