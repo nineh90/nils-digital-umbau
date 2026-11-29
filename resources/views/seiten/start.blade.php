@@ -56,7 +56,7 @@
         Text, wie bisher.
     --}}
     <section class="flug relative border-b border-linie">
-        <div class="flug__buehne relative overflow-hidden">
+        <div class="flug__buehne relative overflow-clip">
 
             {{-- Zusätzlicher Lichtschein nur hier. Die durchlaufende
                  Hintergrundebene liegt bewusst schwächer; der Hero darf heller
@@ -149,19 +149,18 @@
 
             </div>
 
-            {{-- Beide Fenster blättern durch dieselbe Liste, das zweite um die
-                 halbe Runde versetzt – so zeigen sie nie dasselbe Projekt, und
-                 es genügt eine Abfrage. Das zweite gibt es erst auf großen
-                 Bildschirmen: auf dem Handy stünde es nur im Weg. --}}
+            {{-- Gerätepaar: dasselbe Projekt auf dem Laptop und auf dem
+                 Smartphone, beide blättern im Gleichschritt. Wer am Rechner
+                 ist, fliegt in den Laptop, wer am Handy ist, ins Smartphone –
+                 jeweils in das Bild, das zu seinem Bildschirm passt. Das
+                 andere Gerät fliegt dabei aus dem Bild. --}}
             @if ($heldenprojekte->isNotEmpty())
-                <div class="flug__fenster">
-                    @if ($heldenprojekte->count() > 1)
-                        <x-flugfenster :projekte="$heldenprojekte"
-                                       :versatz="intdiv($heldenprojekte->count(), 2)"
-                                       class="flugfenster--neben"
-                                       aria-hidden="true" />
-                    @endif
-                    <x-flugfenster :projekte="$heldenprojekte" sofort class="flugfenster--haupt" />
+                <div class="flug__geraete">
+                    <div class="flug__geraete-buehne">
+                        <x-flugfenster :projekte="$heldenprojekte" sofort class="flugfenster--laptop" />
+                        <span aria-hidden="true" class="geraet-sockel"></span>
+                        <x-handyfenster :projekte="$heldenprojekte" />
+                    </div>
                 </div>
             @endif
 
@@ -208,6 +207,9 @@
                                 @if ($projekt->image)
                                     <div class="buehne__bild">
                                         <x-projektfenster :projekt="$projekt" />
+                                        @if ($projekt->image_mobile)
+                                            <x-handyfenster :projekte="collect([$projekt])" class="handyfenster--buehne" />
+                                        @endif
                                     </div>
                                 @endif
 

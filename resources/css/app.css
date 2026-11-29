@@ -459,47 +459,64 @@
 
 /*
  * ---------------------------------------------------------------------------
- * Flug in die Website
+ * Flug in die Website – Gerätepaar
  * ---------------------------------------------------------------------------
  *
- * Der Hero bleibt auf großen Bildschirmen beim Scrollen stehen, und man
- * fliegt in das Projektfenster hinein: es richtet sich aus seiner Neigung
- * auf, wächst bis auf volle Bildschirmgröße, die Adresszeile verschwindet,
- * und man steht mitten in der Kundenseite. Dann dunkelt sie ab, die Bühne
- * gibt nach, und darunter beginnen die Projekte.
+ * Im Hero steht jedes Projekt zweimal: auf einem Laptop und auf einem
+ * Smartphone, beide blättern im Gleichschritt. Beim Scrollen bleibt die
+ * Bühne stehen, und man fliegt in das Gerät, das zum eigenen Bildschirm
+ * passt – am Rechner in den Laptop, am Handy ins Smartphone –, bis die
+ * Kundenseite den Bildschirm füllt. Das andere Gerät fliegt dabei aus dem
+ * Bild. Dann dunkelt es ab, die Bühne gibt nach, und darunter beginnen die
+ * Projekte.
  *
- * Der Kniff: das Fenster ist auf großen Bildschirmen immer so groß wie die
- * ganze Bühne und wird für den Ruhezustand nur verkleinert (--ruhe). Wachsen
- * heißt dann, scale auf 1 zu bringen – reiner Compositor, kein Neusetzen.
- * Andersherum, ein kleines Fenster auf Bildschirmgröße zu skalieren, ginge
- * nicht: dafür müsste das Stylesheet zwei Längen durcheinander teilen.
- * Leiste, Punkte und Schrift sind durch --ruhe geteilt, damit sie im
- * Ruhezustand ihre gewohnte Größe haben.
+ * Der Kniff: das Gerät, in das man fliegt, ist immer so groß wie die ganze
+ * Bühne und wird für den Ruhezustand nur verkleinert. Wachsen heißt dann,
+ * scale auf 1 zu bringen – reiner Compositor, kein Neusetzen. Andersherum,
+ * ein kleines Gerät auf Bildschirmgröße zu skalieren, ginge nicht: dafür
+ * müsste das Stylesheet zwei Längen durcheinander teilen. Beim Laptop sind
+ * Leiste und Schrift deshalb durch --ruhe geteilt; das Smartphone rechnet in
+ * Container-Einheiten und braucht das nicht.
  *
- * Drei Stufen, jede für sich vollständig:
- *   Handy           Fenster unter dem Text, wie bisher. Kein Flug.
- *   groß, ohne      Eine Bildschirmhöhe, Text links, Fenster rechts, still.
- *   groß, mit       Der Flug. Nur mit Scroll-Zeitleisten, ohne Wunsch nach
- *                   reduzierter Bewegung und ab 600px Fensterhöhe – darunter
- *                   wäre die stehende Bühne enger als ihr Inhalt.
+ * Die Stufen, jede für sich vollständig:
+ *   ohne Flug       Laptop und Smartphone stehen still unter bzw. neben dem
+ *                   Text – auf Tablets, bei reduzierter Bewegung und in
+ *                   Browsern ohne Scroll-Zeitleisten.
+ *   Handy           Text scrollt normal, dann bleibt das Gerätepaar stehen
+ *                   und man fliegt ins Smartphone. Nur hochkant und bis
+ *                   767px Breite – nur dort hat der Handy-Screenshot das
+ *                   Format des Bildschirms.
+ *   groß            Eine Bildschirmhöhe, Text links, Geräte rechts; mit
+ *                   Scroll-Zeitleisten bleibt die ganze Bühne stehen und man
+ *                   fliegt in den Laptop.
  *
- * Die Bilder sind 1200px breit. Bildschirmfüllend werden sie hochskaliert und
- * etwas weich; deshalb dunkelt die Seite am Ende ab, bevor man genau
- * hinsieht. Schärfere Screenshots in der Redaktion machen den Flug besser.
+ * Die Bühne trägt overflow: clip statt hidden: hidden machte sie zum
+ * Scroll-Container, und die klebende Gerätebühne auf dem Handy klebte dann
+ * an ihr statt am Fenster – also gar nicht.
  */
 
-/* --- Handy: Fenster im Fluss unter dem Text --- */
-.flug__fenster {
+/* --- Ohne Flug: das Paar im Fluss --- */
+.flug__geraete {
     position: relative;
-    max-width: 32rem;
+    max-width: 34rem;
     margin-inline: auto;
-    padding: 0 1.25rem 5rem;
+    padding: 0 1.25rem 6rem;
 }
 
+.flug__geraete-buehne {
+    position: relative;
+}
+
+.geraet-sockel {
+    display: none;
+}
+
+/* --- Laptop: Browserfenster mit der Desktop-Ansicht --- */
 .flugfenster {
     --ruhe: 1;
     --leiste: calc(2.25rem / var(--ruhe));
     position: relative;
+    width: 88%;
     overflow: hidden;
     aspect-ratio: 16 / 10;
     border: calc(1px / var(--ruhe)) solid var(--color-linie);
@@ -509,13 +526,10 @@
         color-mix(in oklab, var(--color-fuss) 85%, transparent);
 }
 
-.flugfenster--neben {
-    display: none;
-}
-
-/* Alle Blätter liegen übereinander; die Höhe gibt hier das Fenster vor,
-   nicht das erste Blatt wie im Stapel sonst. */
-.flugfenster .heldenstapel__blatt {
+/* Alle Blätter liegen übereinander; die Höhe gibt das Gerät vor, nicht das
+   erste Blatt wie im Stapel sonst. */
+.flugfenster .heldenstapel__blatt,
+.handyfenster .heldenstapel__blatt {
     position: absolute;
     inset: 0;
 }
@@ -573,10 +587,11 @@
     object-position: top;
 }
 
-.flugfenster__schleier {
+.flugfenster__schleier,
+.handyfenster__schleier {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 3;
     opacity: 0;
     pointer-events: none;
     background: linear-gradient(
@@ -586,7 +601,67 @@
     );
 }
 
-/* --- Groß: eine Bildschirmhöhe, Fenster rechts im Raum --- */
+/* --- Smartphone: mobile Ansicht --- */
+.handyfenster {
+    container-type: inline-size;
+    position: absolute;
+    right: 0;
+    bottom: -14%;
+    z-index: 2;
+    width: 27%;
+    overflow: hidden;
+    aspect-ratio: 9 / 19.5;
+    border-radius: 15% / 7%;
+    background: var(--color-karte);
+    box-shadow: 0 1.25rem 2.5rem -0.75rem color-mix(in oklab, var(--color-fuss) 85%, transparent);
+}
+
+.handyfenster__bild {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Der dunkle Rand des Geräts, über dem Bild – so schneidet er es sauber ab,
+   statt es zu verkleinern. */
+.handyfenster__rahmen {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    box-shadow:
+        inset 0 0 0 3.2cqw var(--color-fuss),
+        inset 0 0 0 calc(3.2cqw + 1px) var(--color-linie);
+    pointer-events: none;
+}
+
+.handyfenster__insel {
+    position: absolute;
+    top: 5.5cqw;
+    left: 50%;
+    z-index: 2;
+    width: 30cqw;
+    height: 8.5cqw;
+    border-radius: 999px;
+    background: var(--color-fuss);
+    translate: -50% 0;
+}
+
+/* Auf den Projekt-Bühnen: das Telefon rechts unten vor dem Browserfenster. */
+.buehne__bild {
+    position: relative;
+}
+
+.handyfenster--buehne {
+    right: -3%;
+    bottom: -10%;
+    width: 22%;
+}
+
+/* --- Groß: eine Bildschirmhöhe, Geräte rechts --- */
 @media (min-width: 1024px) {
     .flug__buehne {
         height: 100svh;
@@ -602,12 +677,13 @@
 
     .flug__text {
         position: relative;
-        z-index: 2;
+        z-index: 4;
         max-width: 46%;
     }
 
-    /* Klicks gehen durch die Fenster hindurch auf den Text darunter. */
-    .flug__fenster {
+    /* Klicks gehen durch die Geräte hindurch auf den Text darunter. */
+    .flug__geraete,
+    .flug__geraete-buehne {
         position: absolute;
         inset: 0;
         max-width: none;
@@ -615,37 +691,62 @@
         pointer-events: none;
     }
 
-    .flugfenster {
+    /*
+     * Der Laptop ist so groß wie die Bühne und steht auf 40 % verkleinert
+     * rechts. Gerade, ohne Neigung: als Gerät mit Sockel darunter liest
+     * er sich nur, wenn er steht wie ein Gerät.
+     */
+    .flugfenster--laptop {
+        --ruhe: 0.4;
         position: absolute;
         inset: 0;
+        z-index: 1;
+        width: auto;
         aspect-ratio: auto;
+        transform: translate(20vw, -3%) scale(var(--ruhe));
     }
 
     /*
-     * Ruhezustand: auf 40 % verkleinert, nach rechts geschoben und um zwei
-     * Grad geneigt wie früher. Die Reihenfolge der Funktionen zählt – der
-     * Flug interpoliert Funktion für Funktion zum Gegenstück in den
-     * Keyframes.
-     *
-     * Keine Drehung im Raum mehr: rotateY machte aus den Fenstern Trapeze,
-     * und das sah im Stand nicht nach Tiefe aus, sondern schief.
+     * Der Sockel sitzt unter der Unterkante des verkleinerten Laptops: die
+     * Mitte liegt bei 47 % der Höhe, die halbe Höhe sind 20 % – also bei 67 %.
+     * Etwas breiter als der Bildschirm, wie bei einem aufgeklappten Gerät.
      */
-    /* Das Hauptfenster liegt vorn, das zweite dahinter. */
-    .flugfenster--haupt {
-        --ruhe: 0.4;
+    .geraet-sockel {
+        position: absolute;
+        top: 67%;
+        left: 47vw;
         z-index: 1;
-        transform: translate(22vw, 2%) rotate(-2deg) scale(var(--ruhe));
+        display: block;
+        width: 46vw;
+        height: 1.1vw;
+        border: 1px solid var(--color-linie);
+        border-radius: 0 0 1vw 1vw;
+        background: linear-gradient(var(--color-karte), var(--color-flaeche-2));
+        box-shadow: 0 1.25rem 2rem -1rem color-mix(in oklab, var(--color-fuss) 85%, transparent);
     }
 
-    /* Rechts unten hinter dem ersten, wie im alten Hero – und ganz im Bild. */
-    .flugfenster--neben {
-        --ruhe: 0.3;
-        display: block;
-        transform: translate(30vw, 20%) rotate(2deg) scale(var(--ruhe));
+    /* Die Mulde zum Aufklappen. */
+    .geraet-sockel::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 6vw;
+        height: 0.35vw;
+        border-radius: 0 0 0.4vw 0.4vw;
+        background: var(--color-flaeche-2);
+        translate: -50% 0;
+    }
+
+    .flug__geraete .handyfenster {
+        right: 5vw;
+        bottom: 13%;
+        width: auto;
+        height: 44%;
     }
 }
 
-/* --- Groß, mit Scroll-Zeitleisten: der Flug --- */
+/* --- Groß, mit Scroll-Zeitleisten: Flug in den Laptop --- */
 @media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
         /*
@@ -668,11 +769,12 @@
         }
 
         .flug__text,
-        .flugfenster--haupt,
-        .flugfenster--neben,
-        .flugfenster--haupt .flugfenster__leiste,
-        .flugfenster--haupt .flugfenster__bild,
-        .flugfenster--haupt .flugfenster__schleier {
+        .flugfenster--laptop,
+        .flugfenster--laptop .flugfenster__leiste,
+        .flugfenster--laptop .flugfenster__bild,
+        .flugfenster--laptop .flugfenster__schleier,
+        .geraet-sockel,
+        .flug__geraete .handyfenster {
             animation-timing-function: linear;
             animation-fill-mode: both;
             animation-timeline: scroll(root block);
@@ -683,30 +785,118 @@
             animation-range: 0 40svh;
         }
 
-        .flugfenster--haupt {
-            animation-name: flug-haupt;
+        .flugfenster--laptop {
+            animation-name: flug-laptop;
             animation-range: 0 108svh;
             will-change: transform;
         }
 
-        .flugfenster--neben {
-            animation-name: flug-neben;
-            animation-range: 0 68svh;
+        .geraet-sockel {
+            animation-name: flug-sockel;
+            animation-range: 0 35svh;
         }
 
-        .flugfenster--haupt .flugfenster__leiste {
+        .flug__geraete .handyfenster {
+            animation-name: flug-handy-weg;
+            animation-range: 0 60svh;
+        }
+
+        .flugfenster--laptop .flugfenster__leiste {
             animation-name: flug-leiste;
             animation-range: 52svh 98svh;
         }
 
-        .flugfenster--haupt .flugfenster__bild {
+        .flugfenster--laptop .flugfenster__bild {
             animation-name: flug-bild;
             animation-range: 52svh 98svh;
         }
 
-        .flugfenster--haupt .flugfenster__schleier {
+        .flugfenster--laptop .flugfenster__schleier {
             animation-name: flug-schleier;
             animation-range: 118svh 150svh;
+        }
+    }
+}
+
+/* --- Handy hochkant, mit Scroll-Zeitleisten: Flug ins Smartphone --- */
+@media (max-width: 767px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        /*
+         * Hier bleibt nicht der ganze Hero stehen, sondern nur das
+         * Gerätepaar: der Text ist auf dem Handy höher als der Bildschirm
+         * und scrollt vorher ganz normal weg. Danach klebt die Gerätebühne
+         * eine Bildschirmhöhe lang, und das ist der Flug.
+         *
+         * Die Zeitleiste hängt deshalb am Gerätepaar und nicht an der Seite.
+         * view-timeline-inset 0, damit "contain" genau dann beginnt, wenn
+         * die Bühne oben anschlägt, und endet, wenn sie loslässt.
+         */
+        .flug__geraete {
+            height: 220svh;
+            max-width: none;
+            padding: 0;
+            view-timeline: --geraete block;
+            view-timeline-inset: 0px;
+        }
+
+        .flug__geraete-buehne {
+            position: sticky;
+            top: 0;
+            height: 100svh;
+            overflow: clip;
+        }
+
+        /* Der Laptop wird zum Beiwerk: links oben hinter dem Telefon. */
+        .flugfenster--laptop {
+            position: absolute;
+            top: 24%;
+            left: 4vw;
+            width: 74vw;
+        }
+
+        /*
+         * Das Telefon ist so groß wie die Bühne – also wie der Bildschirm,
+         * auf dem man gerade liest – und steht verkleinert rechts. Der
+         * Handy-Screenshot hat dasselbe Format; am Ende passt er genau.
+         */
+        .flug__geraete .handyfenster {
+            inset: 0;
+            width: auto;
+            aspect-ratio: auto;
+            border-radius: 12% / 5.6%;
+            transform: translate(17vw, 8%) scale(0.5);
+            will-change: transform;
+        }
+
+        .flugfenster--laptop,
+        .flug__geraete .handyfenster,
+        .flug__geraete .handyfenster__rahmen,
+        .flug__geraete .handyfenster__insel,
+        .flug__geraete .handyfenster__schleier {
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: --geraete;
+        }
+
+        .flugfenster--laptop {
+            animation-name: flug-laptop-weg;
+            animation-range: contain 0% contain 45%;
+        }
+
+        .flug__geraete .handyfenster {
+            animation-name: flug-handy;
+            animation-range: contain 0% contain 72%;
+        }
+
+        .flug__geraete .handyfenster__rahmen,
+        .flug__geraete .handyfenster__insel {
+            animation-name: flug-ausblenden;
+            animation-range: contain 45% contain 72%;
+        }
+
+        .flug__geraete .handyfenster__schleier {
+            animation-name: flug-schleier;
+            animation-range: contain 82% contain 100%;
         }
     }
 }
@@ -718,20 +908,49 @@
     }
 }
 
-@keyframes flug-haupt {
+@keyframes flug-laptop {
     to {
-        transform: translate(0, 0) rotate(0deg) scale(1);
+        transform: translate(0, 0) scale(1);
         border-radius: 0;
         border-color: transparent;
     }
 }
 
-/* Das zweite Fenster fliegt rechts unten aus dem Bild – wie etwas, an dem
-   man vorbeifliegt. */
-@keyframes flug-neben {
+@keyframes flug-sockel {
     to {
         opacity: 0;
-        transform: translate(70vw, 80%) rotate(10deg) scale(0.3);
+        translate: 0 4rem;
+    }
+}
+
+/* Das Telefon fliegt rechts unten aus dem Bild – wie etwas, an dem man
+   vorbeifliegt. */
+@keyframes flug-handy-weg {
+    to {
+        opacity: 0;
+        translate: 18vw 45%;
+        rotate: 10deg;
+    }
+}
+
+@keyframes flug-laptop-weg {
+    to {
+        opacity: 0;
+        translate: -55vw -15%;
+        rotate: -8deg;
+    }
+}
+
+@keyframes flug-handy {
+    to {
+        transform: translate(0, 0) scale(1);
+        border-radius: 0;
+    }
+}
+
+@keyframes flug-ausblenden {
+    to {
+        opacity: 0;
     }
 }
 

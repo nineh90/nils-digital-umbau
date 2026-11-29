@@ -1,5 +1,5 @@
 {
-    "erzeugt": "2026-11-19T22:25:37+01:00",
+    "erzeugt": "2026-11-29T10:21:58+01:00",
     "quelle": "http://localhost:8000",
     "tabellen": {
         "categories": [
@@ -812,7 +812,8 @@
                 "tags": "[\"Flutter\",\"KI\",\"Android\",\"Web\"]",
                 "position": 1,
                 "created_at": "2026-08-31 22:01:09",
-                "updated_at": "2026-11-19 22:25:27"
+                "updated_at": "2026-11-29 10:03:35",
+                "image_mobile": "medien/projekte/lerndex-handy.jpg"
             },
             {
                 "id": 2,
@@ -830,7 +831,8 @@
                 "tags": "[\"KI\",\"Pflege\",\"On-Premise\",\"DSGVO\"]",
                 "position": 2,
                 "created_at": "2026-08-31 22:01:09",
-                "updated_at": "2026-11-19 22:06:26"
+                "updated_at": "2026-11-29 10:03:35",
+                "image_mobile": "medien/projekte/pflegedex-handy.jpg"
             },
             {
                 "id": 3,
@@ -848,7 +850,8 @@
                 "tags": "[\"Webentwicklung\",\"Barrierefreiheit\",\"PHP\",\"SEO\"]",
                 "position": 3,
                 "created_at": "2026-08-31 22:01:09",
-                "updated_at": "2026-11-19 22:06:26"
+                "updated_at": "2026-11-29 10:03:35",
+                "image_mobile": "medien/projekte/fahrlehrerin-sarah-handy.jpg"
             },
             {
                 "id": 4,
@@ -866,7 +869,8 @@
                 "tags": "[\"Webentwicklung\",\"Next.js\",\"Gastronomie\",\"Mehrsprachig\"]",
                 "position": 4,
                 "created_at": "2026-08-31 22:01:09",
-                "updated_at": "2026-11-16 00:39:27"
+                "updated_at": "2026-11-16 00:39:27",
+                "image_mobile": null
             },
             {
                 "id": 5,
@@ -884,7 +888,8 @@
                 "tags": "[\"Webdesign\",\"Community\",\"Merch\"]",
                 "position": 5,
                 "created_at": "2026-08-31 22:01:09",
-                "updated_at": "2026-11-16 00:39:27"
+                "updated_at": "2026-11-16 00:39:27",
+                "image_mobile": null
             },
             {
                 "id": 6,
@@ -902,7 +907,8 @@
                 "tags": "[\"Content\",\"TikTok\",\"Social Media\"]",
                 "position": 6,
                 "created_at": "2026-08-31 22:01:09",
-                "updated_at": "2026-11-16 00:39:27"
+                "updated_at": "2026-11-16 00:39:27",
+                "image_mobile": null
             },
             {
                 "id": 8,
@@ -920,7 +926,8 @@
                 "tags": "[\"Webentwicklung\",\"Laravel\",\"Datenschutz\",\"Vermittlung\"]",
                 "position": 7,
                 "created_at": "2026-10-04 15:34:39",
-                "updated_at": "2026-11-19 22:06:28"
+                "updated_at": "2026-11-29 10:03:35",
+                "image_mobile": "medien/projekte/gemeinsam-freude-schenken-handy.jpg"
             },
             {
                 "id": 9,
@@ -928,8 +935,8 @@
                 "title": "KE!N EINZELFALL e.V.",
                 "type": "Kundenprojekt",
                 "status": "live",
-                "description": "Neue Website für den Hamburger Opferhilfe-Verein KE!N EINZELFALL e.V.: ruhig, warm und barrierefrei von Grund auf. Klare Wege zu Selbsthilfegruppen, Arbeitsgruppen und Orientierung, ein Notausgang, mit dem man die Seite jederzeit sofort verlässt, eine Suche und eine englische Fassung – ganz ohne Tracking.",
-                "body": "## Ausgangslage\n\nKE!N EINZELFALL e.V. wurde 2024 in Hamburg aus persönlicher Betroffenheit heraus\ngegründet, mit einem Ziel: Menschen, die von schädigenden Taten betroffen sind, nicht\nlänger allein zu lassen. Der Verein ist für Opfer und Mit-Opfer da, für Angehörige,\nInteressierte und Fachpersonen – mit kostenfreien Selbsthilfegruppen ohne Mitgliedschaft,\nArbeitsgruppen und Orientierung in Fragen wie Entschädigung, Schwerbehindertenausweis und\nPflegegrad.\n\nDie bisherige Website lief auf WordPress mit einem Pagebuilder und war über die Zeit auf\n24 Seiten gewachsen. Inhaltlich steckte viel Arbeit darin, aber man fand es schwer – und\nals Erstes schob sich ein Cookie-Banner zwischen Besucher und Inhalt. Für jemanden, der\ndie Seite in keiner guten Situation aufruft, ist das zu viel.\n\n![Die bisherige Startseite von KE!N EINZELFALL e.V. mit Textkästen und Cookie-Banner](/assets/images/blog/kein-einzelfall-bisher.jpg \"Vorher: viel Inhalt, schwer zu überblicken\")\n\n## Die Entscheidungen, auf die es ankam\n\n**Barrierefreiheit von Grund auf.** Kontrast, Schriftgröße, Tastaturbedienung und\nScreenreader-Tauglichkeit gehören ins Fundament, nicht in ein Zusatzmodul obendrauf.\n\n**Weniger Text, klarere Wege.** Nicht weil die Inhalte unwichtig wären, sondern damit man\nin dem Moment, in dem man Hilfe sucht, nicht erst lesen muss. Klare Wege führen zu den\nSelbsthilfegruppen, den Arbeitsgruppen und zur eigenen Frage, und eine Suche hilft, ohne\ndass man das Menü verstehen muss.\n\n**Der Notausgang bleibt – und wird besser.** Ein Klick, und die Seite ist weg. Das hat\nzwei Gründe: Es kann jemand anderes im Raum sein, und wer sich mit diesen Themen befasst,\nkann von einem einzelnen Satz unerwartet getroffen werden. Dann braucht es keinen Weg durchs\nMenü, sondern einen Ausgang. Auf der neuen Seite sitzt er groß oben rechts statt klein in\nder Ecke.\n\n**Datenschutz als Vorgabe von Anfang an.** Hier sind besonders schützenswerte Daten im\nSpiel. Die neue Seite kommt ohne Tracking aus.\n\n## Umsetzung\n\nNeu aufgebaut auf Laravel, mit einem schlanken Redaktionsbereich statt eines gewachsenen\nPlugin-Baukastens, mit einer englischen Fassung und einem Design, das die ruhige, warme\nTonalität des Vereins aufnimmt – seriös, aber nicht kalt. Jede Seite ist gemeinsam mit dem\nVerein durchgegangen worden, jeder Satz der alten Seite hat ein neues Zuhause gefunden.\nGebaut hat sie Kevin, vom ersten Entwurf bis zum Go-Live.\n\n![Video: die alte und die neue Website von KE!N EINZELFALL e.V. im Vergleich](/medien/blog/kein-einzelfall-relaunch.mp4 \"Vorher und nachher – kurz vor dem Go-Live aufgenommen\")\n\n## Heute\n\nSeit November 2026 ist die neue Seite online. Bewertet hat uns der Verein schon, als erst\ndie Beratung und ein erster Entwurf standen – mit den Worten „kompetent, schnell und vor\nallem menschlich\". Mit dem Go-Live ist die Zusammenarbeit nicht vorbei.\n\n![Die neue Startseite von KE!N EINZELFALL e.V. mit vier Kacheln zu Selbsthilfegruppen, Arbeitsgruppen, Anfragen und Spenden](/medien/blog/kein-einzelfall-nachher.jpg \"Nachher: klare Wege, der Notausgang immer im Blick\")",
+                "description": "Neue Website für den Hamburger Opferhilfe-Verein KE!N EINZELFALL e.V.: ruhig, warm und barrierefrei von Grund auf. Klare Wege zu Selbsthilfegruppen, Arbeitsgruppen und Orientierung, ein Notausgang, mit dem man die Seite jederzeit sofort verlässt, eine Suche und eine englische Fassung",
+                "body": "## Ausgangslage\n\nKE!N EINZELFALL e.V. wurde 2024 in Hamburg aus persönlicher Betroffenheit heraus\ngegründet, mit einem Ziel: Menschen, die von schädigenden Taten betroffen sind, nicht\nlänger allein zu lassen. Der Verein ist für Opfer und Mit-Opfer da, für Angehörige,\nInteressierte und Fachpersonen – mit kostenfreien Selbsthilfegruppen ohne Mitgliedschaft,\nArbeitsgruppen und Orientierung in Fragen wie Entschädigung, Schwerbehindertenausweis und\nPflegegrad.\n\nDie bisherige Website lief auf WordPress mit einem Pagebuilder und war über die Zeit gewachsen. Inhaltlich steckte viel Arbeit darin – und\nals Erstes schob sich ein Cookie-Banner zwischen Besucher und Inhalt. Für jemanden, der\ndie Seite in keiner guten Situation aufruft, ist das zu viel.\n\n![Die bisherige Startseite von KE!N EINZELFALL e.V. mit Textkästen und Cookie-Banner](/assets/images/blog/kein-einzelfall-bisher.jpg \"Vorher: viel Inhalt, schwer zu überblicken\")\n\n## Die Entscheidungen, auf die es ankam\n\n**Barrierefreiheit von Grund auf.** Kontrast, Schriftgröße, Tastaturbedienung und\nScreenreader-Tauglichkeit gehören ins Fundament, nicht in ein Zusatzmodul obendrauf.\n\n**Weniger Text, klarere Wege.** Nicht weil die Inhalte unwichtig wären, sondern damit man\nin dem Moment, in dem man Hilfe sucht, nicht erst lesen muss. Klare Wege führen zu den\nSelbsthilfegruppen, den Arbeitsgruppen und zur eigenen Frage, und eine Suche hilft, ohne\ndass man das Menü verstehen muss.\n\n**Der Notausgang bleibt – und wird besser.** Ein Klick, und die Seite ist weg. Das hat\nzwei Gründe: Es kann jemand anderes im Raum sein, und wer sich mit diesen Themen befasst,\nkann von einem einzelnen Satz unerwartet getroffen werden. Dann braucht es keinen Weg durchs\nMenü, sondern einen Ausgang. Auf der neuen Seite sitzt er groß oben rechts statt klein in\nder Ecke.\n\n**Datenschutz als Vorgabe von Anfang an.** Hier sind besonders schützenswerte Daten im\nSpiel. Die neue Seite kommt ohne Tracking aus.\n\n## Umsetzung\n\nNeu aufgebaut auf Laravel, mit einem schlanken Redaktionsbereich statt eines gewachsenen\nPlugin-Baukastens, mit einer englischen Fassung und einem Design, das die ruhige, warme\nTonalität des Vereins aufnimmt – seriös, aber nicht kalt. Jede Seite ist gemeinsam mit dem\nVerein durchgegangen worden, jeder Satz der alten Seite hat ein neues Zuhause gefunden.\nGebaut hat sie Kevin, vom ersten Entwurf bis zum Go-Live.\n\n![Video: die alte und die neue Website von KE!N EINZELFALL e.V. im Vergleich](/medien/blog/kein-einzelfall-relaunch.mp4 \"Vorher und nachher – kurz vor dem Go-Live aufgenommen\")\n\n## Heute\n\nSeit November 2026 ist die neue Seite online. Bewertet hat uns der Verein schon, als erst\ndie Beratung und ein erster Entwurf standen – mit den Worten „kompetent, schnell und vor\nallem menschlich\". Mit dem Go-Live ist die Zusammenarbeit nicht vorbei.\n\n![Die neue Startseite von KE!N EINZELFALL e.V. mit vier Kacheln zu Selbsthilfegruppen, Arbeitsgruppen, Anfragen und Spenden](/medien/blog/kein-einzelfall-nachher.jpg \"Nachher: klare Wege, der Notausgang immer im Blick\")",
                 "image": "medien/projekte/kein-einzelfall.jpg",
                 "image_fit": "cover",
                 "link": "https://kein-einzelfall.de",
@@ -938,7 +945,8 @@
                 "tags": "[\"Webentwicklung\",\"Relaunch\",\"Barrierefreiheit\",\"Laravel\"]",
                 "position": 0,
                 "created_at": "2026-11-16 00:39:27",
-                "updated_at": "2026-11-19 22:06:27"
+                "updated_at": "2026-11-29 10:21:58",
+                "image_mobile": "medien/projekte/kein-einzelfall-handy.jpg"
             }
         ],
         "post_project": [
