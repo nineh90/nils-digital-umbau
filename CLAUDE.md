@@ -63,7 +63,7 @@ werden**.
 ```bash
 php artisan serve      # → http://localhost:8000
 npm run dev            # Vite, Assets + HMR
-php artisan test       # 175 Tests
+php artisan test       # 199 Tests
 ```
 
 Beides muss laufen: ohne Vite fehlen Stylesheet und Schriften.
@@ -198,6 +198,45 @@ Links mit `#hochkant` stehen schmal. Der Büroklammer-Knopf im Editor lädt hoch
 Server ein Docker-Volume und überdeckt, was das Repo dort mitbringt – eine lokal hochgeladene
 und gepushte Datei käme nie an. `nd:inhalt-ausgeben` warnt vor beidem: fehlenden Dateien (auch
 im Text) und Pfaden unter `uploads/`.
+
+### Entwürfe von Sunny (Schnittstelle)
+Sunny (Assistentin, Hermes Agent auf dem VPS) legt über n8n **Beitragsentwürfe** an –
+veröffentlicht wird nur in `/admin`. `routes/api.php`, `SunnyBeitragController`, Token-Prüfung in
+`SunnyToken` (`hash_equals`, leerer Token = zu), 30 Aufrufe je Minute.
+
+| Methode | Pfad | Felder / Filter |
+|---|---|---|
+| `GET` | `/api/sunny/kategorien` | – → `id`, `slug`, `name` |
+| `GET` | `/api/sunny/beitraege` | `status=draft\|published`, `limit` (1–100, Vorgabe 20) |
+| `POST` | `/api/sunny/beitraege` | `title`*, `teaser`*, `content`* (Markdown), `category_id`, `hero_image_url` |
+| `PATCH` | `/api/sunny/beitraege/{id}` | dieselben, alle optional – **nur solange `status = draft`**, sonst 403 |
+
+Antwort: `id`, `slug`, `title`, `status`, `category_id`, `published_at`, `url` (nur
+veröffentlicht), `vorschau_url`, `vorschau_gueltig_bis`. `status`, `published_at`, `slug` und
+`hero_image` im Aufruf werden mit 422 abgewiesen; Löschen und Veröffentlichen gibt es nicht.
+
+- **Vorschau ohne Anmeldung:** `blog.vorschau.link` (`/vorschau/link/{id}`), relativ signiert,
+  7 Tage gültig, `noindex`. Relativ, weil n8n über das Docker-Netz aufruft – die Links bauen
+  sich deshalb immer aus `APP_URL`, nie aus dem aufgerufenen Host.
+- **Beitragsbild:** wird vom Server geholt (nur öffentliche http(s)-Adressen, keine
+  Weiterleitungen, max. 10 MB, JPEG/PNG/WebP/GIF) und über `MedienAblage` nach
+  **`uploads/blog/`** gelegt – ausnahmsweise, denn es entsteht auf dem Server, und dort
+  überlebt nur das Volume. `nd:inhalt-ausgeben` meldet solche Pfade lokal als Warnung; für
+  Sunnys Entwürfe ist das richtig so.
+- **Achtung beim Einlesen:** Sunnys Entwürfe gibt es nur in der Server-Datenbank.
+  `nd:inhalt-einlesen` ersetzt die Tabelle `posts` vollständig – solange lokal die Wahrheit ist,
+  wären die Entwürfe danach weg (nur noch in der `vorher-…`-Sicherung). Vor jedem Einlesen
+  deshalb `GET /api/sunny/beitraege?status=draft` prüfen und offene Entwürfe erst lokal
+  nachziehen.
+- **Token:** `BLOG_API_TOKEN` in `/docker/nils-digital-web/deploy/.env`, die Compose-Datei
+  reicht ihn durch. Danach `docker compose up -d` im Deploy-Ordner.
+
+```bash
+curl -s -X POST http://nils-digital-web/api/sunny/beitraege \
+  -H "Authorization: Bearer $BLOG_API_TOKEN" -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Titel","teaser":"Kurzfassung","content":"Text in **Markdown**","category_id":3}'
+```
 
 ### Formulare und Einbettungen
 - **Kontaktformular** → `KontaktController` + `KontaktRequest`, versendet `KontaktAnfrage`

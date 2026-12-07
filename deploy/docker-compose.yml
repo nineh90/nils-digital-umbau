@@ -55,6 +55,10 @@ services:
       TICKETSYSTEM_TOKEN: ${TICKETSYSTEM_TOKEN:-}
       TICKETSYSTEM_PROJEKT: ${TICKETSYSTEM_PROJEKT:-anfragen}
 
+      # Sunnys Schnittstelle für Beitragsentwürfe (routes/api.php). n8n ruft
+      # sie über das Docker-Netz auf. Leer heißt: Schnittstelle zu.
+      BLOG_API_TOKEN: ${BLOG_API_TOKEN:-}
+
     volumes:
       # Hochgeladene Bilder überleben den Neubau des Abbilds nur hier: public/
       # entsteht bei jedem Deploy neu aus dem Repository.

@@ -90,6 +90,21 @@ Route::get('/vorschau/beitrag/{post}', [BlogController::class, 'vorschau'])
     ->middleware('auth')
     ->name('blog.vorschau');
 
+/*
+ * Derselbe Entwurf ohne Anmeldung, über einen signierten Link mit Ablauf.
+ * Sunny schickt ihn nach dem Anlegen eines Entwurfs per Telegram; Nils öffnet
+ * ihn auf dem Handy, wo er nicht in der Redaktion angemeldet ist.
+ *
+ * Eigene Route statt "angemeldet oder signiert" an der obigen: so bleibt die
+ * Redaktionsvorschau, wie sie war. Über die id statt den Slug, weil sich der
+ * Slug eines Entwurfs mit dem Titel noch ändern kann. Relativ signiert, weil
+ * der Link über das Docker-Netz entsteht, aber über die Domain geöffnet wird.
+ */
+Route::get('/vorschau/link/{post:id}', [BlogController::class, 'vorschau'])
+    ->whereNumber('post')
+    ->middleware('signed:relative')
+    ->name('blog.vorschau.link');
+
 Route::get('/vorschau/hinweis/{notice}', [PageController::class, 'hinweisVorschau'])
     ->middleware('auth')
     ->name('hinweis.vorschau');

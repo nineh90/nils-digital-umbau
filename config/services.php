@@ -50,4 +50,12 @@ return [
         'adresse' => env('TICKETSYSTEM_ADRESSE', 'https://intern.nils-digital.de'),
     ],
 
+    /*
+     * Sunnys Schnittstelle für Beitragsentwürfe (routes/api.php).
+     * Leer heißt: Schnittstelle zu.
+     */
+    'sunny' => [
+        'token' => env('BLOG_API_TOKEN'),
+    ],
+
 ];

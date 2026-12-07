@@ -56,7 +56,8 @@
 @endphp
 
 @php
-    // Die Vorschau kommt aus der Redaktion und ist nur angemeldet erreichbar.
+    // Die Vorschau ist nur angemeldet oder über einen signierten Link mit
+    // Ablauf erreichbar (blog.vorschau.link).
     // noindex trotzdem: ein weitergegebener Link soll nicht im Index landen.
     $vorschau ??= false;
 @endphp
