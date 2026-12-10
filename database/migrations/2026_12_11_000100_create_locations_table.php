@@ -44,7 +44,7 @@ return new class extends Migration
                 'slug' => 'ibbenbueren',
                 'city' => 'Ibbenbüren',
                 'title' => 'Webdesign in Ibbenbüren',
-                'description' => 'Website erstellen lassen in Ibbenbüren: Webentwicklung, Apps und KI-Automatisierung von Nils-Digital – persönlich, mit festen Preisen, für das Tecklenburger Land, Münster und Osnabrück.',
+                'description' => 'Website erstellen lassen in Ibbenbüren: Websites, Apps und KI-Automatisierung von Nils-Digital – persönlich und mit festen Preisen.',
                 'intro' => 'Nils-Digital sitzt in Ibbenbüren. Ihr bekommt hier keine Agentur mit wechselnden Ansprechpartnern, sondern die Menschen, die eure Seite auch bauen.',
                 'content' => <<<'MD'
 ## Persönlich statt anonym
@@ -66,7 +66,7 @@ MD,
                 'slug' => 'hamburg',
                 'city' => 'Hamburg',
                 'title' => 'Webdesign für Hamburg und Umgebung',
-                'description' => 'Website erstellen lassen für Hamburg und Umgebung: barrierefreie Websites, Webanwendungen und KI-Automatisierung von Nils-Digital – mit Projekten für Hamburger Vereine und Selbstständige.',
+                'description' => 'Website erstellen lassen für Hamburg: barrierefreie Websites, Webanwendungen und KI-Automatisierung – mit Projekten für Hamburger Vereine.',
                 'intro' => 'Ein guter Teil unserer Kunden kommt aus Hamburg und dem Umland. Die Zusammenarbeit läuft über Telefon, Video und E-Mail – direkt mit den Menschen, die eure Seite bauen.',
                 'content' => <<<'MD'
 ## Barrierefrei von Grund auf

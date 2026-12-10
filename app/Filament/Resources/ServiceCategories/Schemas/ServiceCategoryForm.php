@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ServiceCategories\Schemas;
 
+use App\Models\Project;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -81,8 +82,11 @@ class ServiceCategoryForm
                     Select::make('projects')
                         ->label('Projekte als Beispiele')
                         ->relationship('projects', 'title')
-                        ->multiple()
-                        ->preload(),
+                        // Liste selbst laden: Filament fragt sonst mit
+                        // distinct projects.* ab, und PostgreSQL kann die
+                        // json-Spalte tags nicht vergleichen.
+                        ->options(fn () => Project::orderBy('title')->pluck('title', 'id'))
+                        ->multiple(),
                 ]),
         ]);
     }

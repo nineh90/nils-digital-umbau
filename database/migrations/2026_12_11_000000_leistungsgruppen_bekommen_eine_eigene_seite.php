@@ -47,7 +47,7 @@ return new class extends Migration
         DB::table('service_categories')->where('id', $gruppe->id)->update([
             'page_active' => true,
             'page_title' => 'KI-Automatisierung für kleine Unternehmen',
-            'page_description' => 'KI-Automatisierung für KMU, Selbstständige und Vereine: Abläufe, E-Mails, Dokumente und Chatbots – mit festen Preisen, aus Ibbenbüren für Münster, Osnabrück und ganz Deutschland.',
+            'page_description' => 'KI-Automatisierung für KMU und Selbstständige: E-Mails, Dokumente, Abläufe und Chatbots automatisieren – mit festen Preisen von Nils-Digital.',
             'page_intro' => 'Wiederkehrende Arbeit abgeben, ohne die Kontrolle abzugeben: Wir bauen Automatisierungen, die in eure bestehenden Abläufe passen – und erklären, was sie tun.',
             'page_content' => <<<'MD'
 ## Was sich automatisieren lässt

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\Inquiries\Pages\EditInquiry;
+use App\Filament\Resources\Locations\Pages\EditLocation;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Reviews\Pages\CreateReview;
 use App\Filament\Resources\TeamMembers\Pages\EditTeamMember;
@@ -395,5 +396,47 @@ class RedaktionTest extends TestCase
             ->get('/admin/services/create')
             ->assertOk()
             ->assertSee('Demo');
+    }
+
+    /*
+     * PostgreSQL kann projects.tags (json) nicht vergleichen, ein
+     * „select distinct projects.*“ scheitert dort. SQLite merkt davon
+     * nichts – deshalb sucht dieser Test die Abfrage selbst.
+     */
+    public function test_projektauswahl_fragt_nicht_mit_distinct_ab(): void
+    {
+        $nutzer = $this->angemeldet();
+        $gruppe = ServiceCategory::create(['slug' => 'ki-automatisierung', 'name' => 'KI-Automatisierung', 'position' => 0]);
+        Project::create(['slug' => 'lerndex', 'title' => 'Lerndex', 'type' => 'app', 'status' => 'live', 'description' => 'App.', 'tags' => ['KI']]);
+
+        $abfragen = [];
+        DB::listen(function ($abfrage) use (&$abfragen) {
+            $abfragen[] = $abfrage->sql;
+        });
+
+        $this->actingAs($nutzer)->get("/admin/service-categories/{$gruppe->id}/edit")->assertOk()->assertSee('Lerndex');
+        $this->actingAs($nutzer)->get('/admin/locations/hamburg/edit')->assertOk()->assertSee('Lerndex');
+
+        $this->assertEmpty(array_filter($abfragen, fn ($sql) => str_contains($sql, 'distinct "projects".*')));
+    }
+
+    /*
+     * Die Migrationen bringen Texte mit. Sie müssen die Prüfregeln der
+     * Formulare bestehen, sonst lässt sich der Datensatz in der Redaktion
+     * nicht mehr speichern, ohne erst die Fehler zu beheben.
+     */
+    public function test_mitgelieferte_seiten_lassen_sich_mit_projekten_speichern(): void
+    {
+        $this->actingAs($this->angemeldet());
+        $projekt = Project::create(['slug' => 'lerndex', 'title' => 'Lerndex', 'type' => 'app', 'status' => 'live', 'description' => 'App.']);
+
+        foreach (Location::all() as $standort) {
+            Livewire::test(EditLocation::class, ['record' => $standort->slug])
+                ->fillForm(['projects' => [$projekt->id]])
+                ->call('save')
+                ->assertHasNoFormErrors();
+
+            $this->assertSame([$projekt->id], $standort->fresh()->projects->pluck('id')->all());
+        }
     }
 }
