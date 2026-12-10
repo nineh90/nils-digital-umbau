@@ -4,8 +4,8 @@ namespace App\Filament\Resources\Services\Schemas;
 
 use App\Support\Symbole;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
@@ -72,6 +72,7 @@ class ServiceForm
                         ->options([
                             'eur-ab' => 'ab … €',
                             'eur-pro-monat' => '… € pro Monat',
+                            'eur-ab-pro-monat' => 'ab … € pro Monat',
                             'eur-pro-stunde' => '… € pro Stunde',
                         ])
                         ->helperText('Bestimmt, wie der Preis auf der Seite formuliert wird.'),

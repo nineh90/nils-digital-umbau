@@ -172,8 +172,8 @@
             <p class="mt-4 leading-relaxed text-text-leise">
                 Was über den enthaltenen Umfang hinausgeht – neue Funktionen, zusätzliche
                 Seiten, ein Redesign – rechnen wir in beiden Fällen nach Aufwand ab.
-                Größere Projekte bekommen ein eigenes Angebot mit längerer Laufzeit;
-                der veröffentlichte Katalog endet bei 429 € im Monat. Die
+                Webanwendungen, Apps und andere größere Projekte gibt es nicht im Abo,
+                sondern mit eigenem Angebot und getrennt gebuchtem Betrieb. Die
                 Einrichtungsgebühr von 149 € fällt einmalig beim Start an und ist keine
                 Anzahlung auf einen Kaufpreis – die Website bleibt während der Laufzeit
                 unsere, gepflegt und betrieben für dich.

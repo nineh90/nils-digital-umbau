@@ -27,6 +27,7 @@ class Service extends Model
         return match ($this->unit) {
             'eur-ab' => 'ab '.$this->euro($this->price),
             'eur-pro-monat' => $this->euro($this->price).' / Monat',
+            'eur-ab-pro-monat' => 'ab '.$this->euro($this->price).' / Monat',
             'eur-pro-stunde' => $this->euro($this->price).' / Stunde',
             default => $this->euro($this->price),
         };
@@ -51,7 +52,9 @@ class Service extends Model
      * Was in der monatlichen Ansicht steht – auch für Leistungen ohne eigenes Abo.
      *
      * Hosting und Pflege stecken im Monatspreis; sie dort noch einmal mit
-     * eigenem Betrag zu zeigen, liesse den Preis doppelt aussehen. Stundensätze
+     * eigenem Betrag zu zeigen, liesse den Preis doppelt aussehen. Der Betrieb
+     * von Apps und Software (eur-ab-pro-monat, NID-84) ist dagegen in keinem
+     * Abo enthalten – es gibt dort keins – und steht deshalb mit Betrag da. Stundensätze
      * gelten dagegen in beiden Modellen unverändert: Arbeit über den
      * enthaltenen Umfang hinaus wird so oder so nach Aufwand abgerechnet.
      */
