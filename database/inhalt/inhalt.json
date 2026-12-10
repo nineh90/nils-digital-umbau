@@ -1,5 +1,5 @@
 {
-    "erzeugt": "2026-12-10T21:02:59+01:00",
+    "erzeugt": "2026-12-10T21:13:36+01:00",
     "quelle": "http://localhost:8000",
     "tabellen": {
         "categories": [
@@ -1052,7 +1052,12 @@
                 "position": 0,
                 "created_at": "2026-08-31 22:01:09",
                 "updated_at": "2026-08-31 22:01:09",
-                "note": null
+                "note": null,
+                "page_active": 1,
+                "page_title": "KI-Automatisierung für kleine Unternehmen",
+                "page_description": "KI-Automatisierung für KMU, Selbstständige und Vereine: Abläufe, E-Mails, Dokumente und Chatbots – mit festen Preisen, aus Ibbenbüren für Münster, Osnabrück und ganz Deutschland.",
+                "page_intro": "Wiederkehrende Arbeit abgeben, ohne die Kontrolle abzugeben: Wir bauen Automatisierungen, die in eure bestehenden Abläufe passen – und erklären, was sie tun.",
+                "page_content": "## Was sich automatisieren lässt\n\nFast überall, wo jemand regelmäßig dasselbe tut, nur mit anderen Daten:\n\n- **E-Mails und Anfragen** sortieren, beantworten lassen oder an die richtige Stelle weitergeben\n- **Rechnungen, Bestellungen und Formulare** auslesen und dorthin übertragen, wo sie gebraucht werden\n- **Anfragen von der Website** direkt als Aufgabe im eigenen System anlegen – so laufen bei uns selbst alle Projektanfragen\n- **Fragen von Kunden** rund um die Uhr beantworten, mit einem Chatbot, der auf eure eigenen Inhalte trainiert ist\n\n## So läuft ein Projekt\n\n1. **Gespräch:** Ihr erzählt, wo die Zeit verloren geht. Das Erstgespräch kostet nichts.\n2. **Vorschlag:** Wir sagen, was sich lohnt und was nicht, und nennen einen festen Preis.\n3. **Umsetzung:** Wir bauen und testen mit echten Fällen aus eurem Alltag.\n4. **Betrieb:** Im Abo überwachen wir die Abläufe und passen sie an, wenn sich etwas ändert.\n\n## Und die Daten?\n\nWir klären vor dem Start, welche Daten wohin fließen, und wählen die Werkzeuge danach aus. Wo Daten das Haus nicht verlassen dürfen, läuft die KI bei euch auf dem eigenen Server statt bei einem fremden Anbieter – so wie bei Pflegedex, unserer Software für die Pflegedokumentation."
             },
             {
                 "id": 2,
@@ -1061,7 +1066,12 @@
                 "position": 1,
                 "created_at": "2026-08-31 22:01:09",
                 "updated_at": "2026-08-31 22:01:09",
-                "note": null
+                "note": null,
+                "page_active": 0,
+                "page_title": null,
+                "page_description": null,
+                "page_intro": null,
+                "page_content": null
             },
             {
                 "id": 3,
@@ -1070,7 +1080,12 @@
                 "position": 3,
                 "created_at": "2026-08-31 22:01:09",
                 "updated_at": "2026-12-10 20:51:19",
-                "note": "Werden zu einem bestehenden Paket dazugebucht – die Kosten kommen oben drauf und sind im Grundpreis nicht enthalten."
+                "note": "Werden zu einem bestehenden Paket dazugebucht – die Kosten kommen oben drauf und sind im Grundpreis nicht enthalten.",
+                "page_active": 0,
+                "page_title": null,
+                "page_description": null,
+                "page_intro": null,
+                "page_content": null
             },
             {
                 "id": 4,
@@ -1079,7 +1094,12 @@
                 "position": 4,
                 "created_at": "2026-08-31 22:01:09",
                 "updated_at": "2026-12-10 20:51:19",
-                "note": "Beim Festpreis getrennt zu buchen. Im Abo ist die Pflege bereits im Monatspreis enthalten."
+                "note": "Beim Festpreis getrennt zu buchen. Im Abo ist die Pflege bereits im Monatspreis enthalten.",
+                "page_active": 0,
+                "page_title": null,
+                "page_description": null,
+                "page_intro": null,
+                "page_content": null
             },
             {
                 "id": 5,
@@ -1088,7 +1108,12 @@
                 "position": 5,
                 "created_at": "2026-08-31 22:01:09",
                 "updated_at": "2026-12-10 20:51:19",
-                "note": "Arbeit über den enthaltenen Umfang hinaus – gilt in beiden Zahlweisen gleich."
+                "note": "Arbeit über den enthaltenen Umfang hinaus – gilt in beiden Zahlweisen gleich.",
+                "page_active": 0,
+                "page_title": null,
+                "page_description": null,
+                "page_intro": null,
+                "page_content": null
             },
             {
                 "id": 6,
@@ -1097,7 +1122,12 @@
                 "position": 2,
                 "created_at": "2026-12-10 20:51:19",
                 "updated_at": "2026-12-10 20:51:19",
-                "note": "Preis nach Umfang, jedes Projekt beginnt mit einem kostenlosen Erstgespräch. Ein Abo gibt es hier nicht – der Betrieb läuft getrennt und monatlich."
+                "note": "Preis nach Umfang, jedes Projekt beginnt mit einem kostenlosen Erstgespräch. Ein Abo gibt es hier nicht – der Betrieb läuft getrennt und monatlich.",
+                "page_active": 0,
+                "page_title": null,
+                "page_description": null,
+                "page_intro": null,
+                "page_content": null
             }
         ],
         "services": [
@@ -1461,6 +1491,73 @@
                 "setup_fee": null,
                 "subscription_includes": null,
                 "demo_url": null
+            }
+        ],
+        "project_service_category": [
+            {
+                "project_id": 2,
+                "service_category_id": 1,
+                "position": 0
+            },
+            {
+                "project_id": 1,
+                "service_category_id": 1,
+                "position": 1
+            }
+        ],
+        "locations": [
+            {
+                "id": 1,
+                "slug": "ibbenbueren",
+                "city": "Ibbenbüren",
+                "title": "Webdesign in Ibbenbüren",
+                "description": "Website erstellen lassen in Ibbenbüren: Webentwicklung, Apps und KI-Automatisierung von Nils-Digital – persönlich, mit festen Preisen, für das Tecklenburger Land, Münster und Osnabrück.",
+                "intro": "Nils-Digital sitzt in Ibbenbüren. Ihr bekommt hier keine Agentur mit wechselnden Ansprechpartnern, sondern die Menschen, die eure Seite auch bauen.",
+                "content": "## Persönlich statt anonym\n\nWer in Ibbenbüren, im Tecklenburger Land, in Münster oder Osnabrück eine Website erstellen lassen will, kann uns auch einfach treffen. Viele Fragen sind im Gespräch am Tisch schneller geklärt als in zehn E-Mails.\n\n## Was wir hier bauen\n\n- **Websites** vom Onepager bis zur Seite mit eigenem Blog – zum Festpreis oder im monatlichen Abo\n- **Webanwendungen und Apps** mit Laravel, Flutter und Dart\n- **KI-Automatisierung**, die wiederkehrende Arbeit abnimmt\n\nLerndex und Pflegedex, unsere eigenen Produkte, sind hier in Ibbenbüren entstanden.",
+                "is_active": 1,
+                "position": 0,
+                "created_at": "2026-12-10 21:09:30",
+                "updated_at": "2026-12-10 21:09:30"
+            },
+            {
+                "id": 2,
+                "slug": "hamburg",
+                "city": "Hamburg",
+                "title": "Webdesign für Hamburg und Umgebung",
+                "description": "Website erstellen lassen für Hamburg und Umgebung: barrierefreie Websites, Webanwendungen und KI-Automatisierung von Nils-Digital – mit Projekten für Hamburger Vereine und Selbstständige.",
+                "intro": "Ein guter Teil unserer Kunden kommt aus Hamburg und dem Umland. Die Zusammenarbeit läuft über Telefon, Video und E-Mail – direkt mit den Menschen, die eure Seite bauen.",
+                "content": "## Barrierefrei von Grund auf\n\nZwei unserer Hamburger Projekte haben dasselbe Ziel: Menschen sollen die Seite nutzen können, egal wie sie lesen, sehen oder sich bewegen. Bei KE!N EINZELFALL e.V. heißt das ruhige Gestaltung, klare Wege und ein Notausgang, der die Seite sofort verlässt. Bei Fahrlehrerin Sarah lassen sich Schriftgröße, Kontrast und Bewegung direkt auf der Seite einstellen.\n\n## Was wir für euch bauen\n\n- **Websites** vom Onepager bis zur Seite mit eigenem Blog – zum Festpreis oder im monatlichen Abo\n- **Webanwendungen** wie die Vermittlung bei Gemeinsam Freude schenken\n- **KI-Automatisierung** für wiederkehrende Arbeit",
+                "is_active": 1,
+                "position": 1,
+                "created_at": "2026-12-10 21:09:30",
+                "updated_at": "2026-12-10 21:09:30"
+            }
+        ],
+        "location_project": [
+            {
+                "location_id": 1,
+                "project_id": 1,
+                "position": 0
+            },
+            {
+                "location_id": 1,
+                "project_id": 2,
+                "position": 1
+            },
+            {
+                "location_id": 2,
+                "project_id": 9,
+                "position": 0
+            },
+            {
+                "location_id": 2,
+                "project_id": 3,
+                "position": 1
+            },
+            {
+                "location_id": 2,
+                "project_id": 8,
+                "position": 2
             }
         ],
         "reviews": [

@@ -110,6 +110,13 @@
                     </p>
                 @endif
 
+                @if ($gruppe->hatSeite())
+                    <a href="{{ $gruppe->adresse() }}" class="mt-2 inline-flex items-center gap-1 text-sm text-akzent hover:underline" data-auftritt="0">
+                        Mehr über {{ $gruppe->name }}
+                        <x-symbol name="pfeil-rechts" klasse="h-4 w-4" />
+                    </a>
+                @endif
+
                 <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($gruppe->services as $i => $leistung)
                         <article class="flex flex-col rounded-2xl border border-linie bg-karte p-6 transition-colors hover:border-akzent/40"

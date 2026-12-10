@@ -168,8 +168,9 @@
 
         {{-- Verweis auf Leistungen und Fragebogen (NID-77). Die Beiträge
              werden am häufigsten gefunden und führten bisher fast nie weiter.
-             Welche Leistung passt, legt die Kategorie fest; ohne Zuordnung
-             geht der Link an den Anfang der Leistungsseite. --}}
+             Welche Leistung passt, legt die Kategorie fest; hat die Gruppe
+             eine eigene Seite (NID-86), führt der Link dorthin, sonst zum
+             Abschnitt der Preisliste. --}}
         @php
             $gruppe = $post->category?->leistungsgruppe;
         @endphp
@@ -183,7 +184,7 @@
                 erzählt sie uns im Projektfragebogen.
             </p>
             <div class="mt-6 flex flex-wrap gap-3">
-                <a href="{{ route('leistungen') }}{{ $gruppe ? '#gruppe-'.$gruppe->slug : '' }}"
+                <a href="{{ $gruppe?->adresse() ?? route('leistungen') }}"
                    class="rounded-lg bg-akzent px-5 py-2.5 text-sm font-medium text-flaeche transition-colors hover:bg-akzent-hell">
                     Leistungen &amp; Preise
                 </a>

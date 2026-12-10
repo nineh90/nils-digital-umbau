@@ -34,6 +34,18 @@
                     @endif
                 @endforeach
             </ul>
+
+            {{-- Standortseiten (NID-87): aus der Redaktion, damit ein neuer Ort
+                 nicht im Blade nachgetragen werden muss. --}}
+            @php($standorte = \App\Models\Location::active()->get(['slug', 'city']))
+            @if ($standorte->isNotEmpty())
+                <p class="mt-6 mb-3 text-sm font-medium">Standorte</p>
+                <ul class="space-y-2 text-sm text-text-leise">
+                    @foreach ($standorte as $standort)
+                        <li><a href="{{ route('standort', $standort) }}" class="hover:text-akzent">Webdesign {{ $standort->city }}</a></li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
 
         <div>

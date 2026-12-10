@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Route;
  */
 Route::get('/', [PageController::class, 'start'])->name('start');
 Route::get('/leistungen', [PageController::class, 'leistungen'])->name('leistungen');
+Route::get('/leistungen/{gruppe}', [PageController::class, 'leistungsgruppe'])->name('leistungen.gruppe');
+Route::get('/webdesign-{standort}', [PageController::class, 'standort'])->name('standort');
 Route::get('/ueber-uns', [PageController::class, 'ueberUns'])->name('ueber-uns');
 Route::get('/team', [PageController::class, 'team'])->name('team');
 

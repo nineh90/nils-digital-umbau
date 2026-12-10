@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Location;
 use App\Models\Notice;
 use App\Models\Post;
 use App\Models\Project;
@@ -107,6 +108,27 @@ class PageController extends Controller
     {
         return view('seiten.leistungen', [
             'gruppen' => ServiceCategory::with('services')->orderBy('position')->get(),
+        ]);
+    }
+
+    /** Eigene Seite einer Leistungsgruppe, etwa /leistungen/ki-automatisierung (NID-86). */
+    public function leistungsgruppe(string $gruppe): View
+    {
+        $gruppe = ServiceCategory::with(['services', 'projects'])->where('slug', $gruppe)->firstOrFail();
+
+        abort_unless($gruppe->hatSeite(), 404);
+
+        return view('seiten.leistungsgruppe', ['gruppe' => $gruppe]);
+    }
+
+    /** Standortseite, etwa /webdesign-hamburg (NID-87). */
+    public function standort(Location $standort): View
+    {
+        abort_unless($standort->is_active, 404);
+
+        return view('seiten.standort', [
+            'standort' => $standort->load('projects'),
+            'gruppen' => ServiceCategory::where('page_active', true)->orderBy('position')->get()->filter->hatSeite(),
         ]);
     }
 

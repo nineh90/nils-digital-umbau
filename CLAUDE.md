@@ -112,6 +112,14 @@ gehören deshalb nicht fest ins Blade, sondern in ein Modell mit Filament-Resour
 | `reviews` | `Review` | Kundenstimmen |
 | `team_members` | `TeamMember` | Die Personen auf `/team` |
 | `notices` | `Notice` | Hinweise für Aktionen und Feiertage, `<x-hinweis>` |
+| `locations` + `location_project` | `Location` | Standortseiten `/webdesign-{slug}` (NID-87) |
+
+**Eigene Seiten und Demos (Dezember 2026).** Eine Leistungsgruppe mit `page_active` und Text
+bekommt eine eigene Seite unter `/leistungen/{slug}` (NID-86); `ServiceCategory::adresse()`
+entscheidet, ob Verweise dorthin oder zum Abschnitt der Preisliste gehen. Standorte nur für
+Orte mit echtem Bezug – kein `LocalBusiness` außerhalb von Ibbenbüren. Unter `/demo/…` stehen
+drei erfundene Betriebe je Website-Paket (NID-85): eigenes `resources/css/demo.css`, Texte im
+Blade (Muster, keine Inhalte), noindex, `services.demo_url` verlinkt sie.
 
 Badge-Farben stehen jetzt **als Spalte am Datensatz**, nicht mehr als `.cat-…`-CSS-Regel pro
 Kategorie. Eine neue Kategorie braucht deshalb keine CSS-Änderung mehr.
@@ -227,7 +235,7 @@ veröffentlicht), `vorschau_url`, `vorschau_gueltig_bis`. `status`, `published_a
   `nd:inhalt-einlesen` ersetzt `posts` vollständig. Seit NID-83 hält der Befehl deshalb an,
   wenn auf dem Ziel Entwürfe liegen, die die Datei nicht kennt (Abgleich über `id` **und**
   `slug`) – auch mit `--force`. Weiter geht es erst, wenn sie lokal nachgezogen sind, oder mit
-  `--entwuerfe-verwerfen`. Was `posts` gar nicht braucht, geht ohne: `--nur=services,service_categories`
+  `--entwuerfe-verwerfen`. Was `posts` gar nicht braucht, geht ohne: `--nur=service_categories,services,project_service_category`
   ersetzt nur diese Tabellen. Elterntabellen gehen nur mit ihren Kindern
   (`App\Support\Inhalt::ABHAENGIG`), also `categories` nur zusammen mit `posts`.
 - **Token:** `BLOG_API_TOKEN` in `/docker/nils-digital-web/deploy/.env`, die Compose-Datei

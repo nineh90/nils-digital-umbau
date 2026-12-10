@@ -239,7 +239,7 @@ class InhaltTransferTest extends TestCase
 
         $code = Artisan::call('nd:inhalt-einlesen', [
             '--datei' => $this->datei,
-            '--nur' => 'services,service_categories',
+            '--nur' => 'services,service_categories,project_service_category',
             '--force' => true,
             '--ohne-sicherung' => true,
         ]);

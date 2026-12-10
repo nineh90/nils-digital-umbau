@@ -21,6 +21,9 @@ class Inhalt
         'post_project',
         'service_categories',
         'services',
+        'project_service_category',
+        'locations',
+        'location_project',
         'reviews',
         'team_members',
     ];
@@ -38,8 +41,9 @@ class Inhalt
     public const ABHAENGIG = [
         'categories' => ['posts'],
         'posts' => ['post_links', 'products', 'post_project'],
-        'projects' => ['post_project'],
-        'service_categories' => ['services'],
+        'projects' => ['post_project', 'project_service_category', 'location_project'],
+        'service_categories' => ['services', 'project_service_category'],
+        'locations' => ['location_project'],
     ];
 
     /**

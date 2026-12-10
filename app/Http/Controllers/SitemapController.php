@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Location;
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\ServiceCategory;
 use Illuminate\Http\Response;
 
 /**
@@ -65,6 +67,15 @@ class SitemapController extends Controller
                 'frequenz' => 'monthly',
                 'gewicht' => '0.8',
             ]);
+        }
+
+        // Eigene Seiten der Leistungsgruppen und Standorte (NID-86/87).
+        foreach (ServiceCategory::where('page_active', true)->get()->filter->hatSeite() as $gruppe) {
+            $eintraege->push(['url' => $gruppe->adresse(), 'datum' => $gruppe->updated_at, 'frequenz' => 'monthly', 'gewicht' => '0.9']);
+        }
+
+        foreach (Location::active()->get() as $standort) {
+            $eintraege->push(['url' => route('standort', $standort), 'datum' => $standort->updated_at, 'frequenz' => 'monthly', 'gewicht' => '0.8']);
         }
 
         return response()

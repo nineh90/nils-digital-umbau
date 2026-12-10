@@ -2,7 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Inquiries\Pages\EditInquiry;
+use App\Filament\Resources\Projects\Pages\EditProject;
+use App\Filament\Resources\Reviews\Pages\CreateReview;
+use App\Filament\Resources\TeamMembers\Pages\EditTeamMember;
+use App\Filament\Widgets\Eingang;
+use App\Filament\Widgets\Kennzahlen;
+use App\Filament\Widgets\Kundenbereich;
+use App\Filament\Widgets\VorDemUmzug;
 use App\Models\Category;
+use App\Models\Inquiry;
+use App\Models\Location;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Review;
@@ -10,7 +20,11 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\TeamMember;
 use App\Models\User;
+use App\Support\Symbole;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
@@ -115,8 +129,8 @@ class RedaktionTest extends TestCase
 
         $this->actingAs($this->angemeldet());
 
-        \Livewire\Livewire::test(
-            \App\Filament\Resources\TeamMembers\Pages\EditTeamMember::class,
+        Livewire::test(
+            EditTeamMember::class,
             ['record' => $person->id]
         )
             ->fillForm(['role' => 'Gründer & Entwickler'])
@@ -147,7 +161,7 @@ class RedaktionTest extends TestCase
             'position' => 1,
         ]);
 
-        $this->assertArrayHasKey('blitz', \App\Support\Symbole::auswahl());
+        $this->assertArrayHasKey('blitz', Symbole::auswahl());
 
         $this->actingAs($this->angemeldet())
             ->get("/admin/services/{$leistung->id}/edit")
@@ -174,8 +188,8 @@ class RedaktionTest extends TestCase
 
         $this->actingAs($this->angemeldet());
 
-        \Livewire\Livewire::test(
-            \App\Filament\Resources\Projects\Pages\EditProject::class,
+        Livewire::test(
+            EditProject::class,
             // Project löst über den Slug auf, nicht über die ID.
             ['record' => $projekt->slug]
         )
@@ -198,7 +212,7 @@ class RedaktionTest extends TestCase
     {
         $this->actingAs($this->angemeldet());
 
-        \Livewire\Livewire::test(\App\Filament\Resources\Reviews\Pages\CreateReview::class)
+        Livewire::test(CreateReview::class)
             ->fillForm(['name' => 'Nur Sterne', 'rating' => 5, 'position' => 1])
             ->call('create')
             ->assertHasNoFormErrors();
@@ -243,16 +257,16 @@ class RedaktionTest extends TestCase
             ->get('/admin')
             ->assertOk();
 
-        \Livewire\Livewire::test(\App\Filament\Widgets\Kennzahlen::class)
+        Livewire::test(Kennzahlen::class)
             ->assertOk();
 
-        \Livewire\Livewire::test(\App\Filament\Widgets\VorDemUmzug::class)
+        Livewire::test(VorDemUmzug::class)
             ->assertOk()
             // Das Projekt oben hat keine Fallstudie und muss deshalb hier
             // auftauchen – sonst zaehlt das Feld ins Leere.
             ->assertSee('Projekte ohne Fallstudie');
 
-        \Livewire\Livewire::test(\App\Filament\Widgets\Kundenbereich::class)
+        Livewire::test(Kundenbereich::class)
             ->assertOk()
             ->assertSee('Ticketsystem');
     }
@@ -264,7 +278,7 @@ class RedaktionTest extends TestCase
      */
     public function test_anfragen_rendern_und_lassen_sich_abhaken(): void
     {
-        $anfrage = \App\Models\Inquiry::create([
+        $anfrage = Inquiry::create([
             'name' => 'Erika Beispiel',
             'email' => 'erika@example.com',
             'subject' => 'Frage zum Abo',
@@ -280,7 +294,7 @@ class RedaktionTest extends TestCase
 
         $this->get("/admin/inquiries/{$anfrage->id}/edit")->assertOk();
 
-        \Livewire\Livewire::test(\App\Filament\Resources\Inquiries\Pages\EditInquiry::class, ['record' => $anfrage->id])
+        Livewire::test(EditInquiry::class, ['record' => $anfrage->id])
             ->fillForm(['status' => 'erledigt', 'note' => 'Telefonisch geklaert.', 'message' => 'Ueberschrieben'])
             ->call('save')
             ->assertHasNoFormErrors();
@@ -309,13 +323,13 @@ class RedaktionTest extends TestCase
     {
         $this->actingAs($this->angemeldet());
 
-        \Livewire\Livewire::test(\App\Filament\Widgets\Eingang::class)
+        Livewire::test(Eingang::class)
             ->assertOk()
             ->assertSee('alles beantwortet')
             ->assertSee('Warteschlange läuft')
             ->assertDontSee('der Versand steht');
 
-        \App\Models\Inquiry::create([
+        Inquiry::create([
             'name' => 'Erika Beispiel',
             'email' => 'erika@example.com',
             'message' => 'Eine Nachricht.',
@@ -323,7 +337,7 @@ class RedaktionTest extends TestCase
 
         // Eine Mail von eben ist normal, eine von vor einer Stunde nicht.
         foreach ([now(), now()->subHour()] as $zeit) {
-            \Illuminate\Support\Facades\DB::table('jobs')->insert([
+            DB::table('jobs')->insert([
                 'queue' => 'default',
                 'payload' => '{}',
                 'attempts' => 0,
@@ -332,8 +346,8 @@ class RedaktionTest extends TestCase
             ]);
         }
 
-        \Illuminate\Support\Facades\DB::table('failed_jobs')->insert([
-            'uuid' => (string) \Illuminate\Support\Str::uuid(),
+        DB::table('failed_jobs')->insert([
+            'uuid' => (string) Str::uuid(),
             'connection' => 'database',
             'queue' => 'default',
             'payload' => '{}',
@@ -341,11 +355,45 @@ class RedaktionTest extends TestCase
             'failed_at' => now(),
         ]);
 
-        \Livewire\Livewire::test(\App\Filament\Widgets\Eingang::class)
+        Livewire::test(Eingang::class)
             ->assertSee('warten auf Antwort')
             ->assertSee('der Versand steht')
             ->assertSee('Nach drei Versuchen aufgegeben');
 
         $this->get('/admin')->assertOk();
+    }
+
+    /*
+     * NID-85/86/87: Standorte, die eigene Seite an der Leistungsgruppe und
+     * das Demo-Feld an der Leistung.
+     */
+    public function test_standorte_rendern(): void
+    {
+        $nutzer = $this->angemeldet();
+        $standort = Location::where('slug', 'hamburg')->firstOrFail();
+
+        $this->actingAs($nutzer)->get('/admin/locations')->assertOk()->assertSee('Hamburg');
+        $this->actingAs($nutzer)->get('/admin/locations/create')->assertOk();
+        $this->actingAs($nutzer)->get("/admin/locations/{$standort->slug}/edit")->assertOk()->assertSee('Projekte von hier');
+    }
+
+    public function test_leistungsgruppe_mit_eigener_seite_rendert(): void
+    {
+        $gruppe = ServiceCategory::create(['slug' => 'ki-automatisierung', 'name' => 'KI-Automatisierung', 'position' => 0]);
+
+        $this->actingAs($this->angemeldet())
+            ->get("/admin/service-categories/{$gruppe->id}/edit")
+            ->assertOk()
+            ->assertSee('Eigene Seite');
+    }
+
+    public function test_leistungsformular_hat_das_demo_feld(): void
+    {
+        ServiceCategory::create(['slug' => 'webseiten', 'name' => 'Webseiten', 'position' => 0]);
+
+        $this->actingAs($this->angemeldet())
+            ->get('/admin/services/create')
+            ->assertOk()
+            ->assertSee('Demo');
     }
 }
