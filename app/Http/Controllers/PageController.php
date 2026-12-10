@@ -114,7 +114,7 @@ class PageController extends Controller
     /** Eigene Seite einer Leistungsgruppe, etwa /leistungen/ki-automatisierung (NID-86). */
     public function leistungsgruppe(string $gruppe): View
     {
-        $gruppe = ServiceCategory::with(['services', 'projects'])->where('slug', $gruppe)->firstOrFail();
+        $gruppe = ServiceCategory::with(['services', 'projects' => fn ($q) => $q->orderByPivot('position')])->where('slug', $gruppe)->firstOrFail();
 
         abort_unless($gruppe->hatSeite(), 404);
 
@@ -127,7 +127,7 @@ class PageController extends Controller
         abort_unless($standort->is_active, 404);
 
         return view('seiten.standort', [
-            'standort' => $standort->load('projects'),
+            'standort' => $standort->load(['projects' => fn ($q) => $q->orderByPivot('position')]),
             'gruppen' => ServiceCategory::where('page_active', true)->orderBy('position')->get()->filter->hatSeite(),
         ]);
     }

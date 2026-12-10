@@ -18,7 +18,10 @@ class ServiceCategory extends Model
     /** Referenzen auf der eigenen Seite der Gruppe (NID-86). */
     public function projects(): BelongsToMany
     {
-        return $this->belongsToMany(Project::class)->withPivot('position')->orderByPivot('position');
+        // Ohne orderByPivot: Filament fragt die Auswahl mit distinct ab, und
+        // PostgreSQL kann projects.tags (json) nicht vergleichen. Sortiert
+        // wird dort, wo die Seite die Projekte lädt.
+        return $this->belongsToMany(Project::class)->withPivot('position');
     }
 
     /** Hat die Gruppe eine eigene Seite unter /leistungen/{slug}? */
