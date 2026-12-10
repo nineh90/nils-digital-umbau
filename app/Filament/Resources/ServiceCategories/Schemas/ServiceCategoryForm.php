@@ -82,10 +82,11 @@ class ServiceCategoryForm
                     Select::make('projects')
                         ->label('Projekte als Beispiele')
                         ->relationship('projects', 'title')
-                        // Liste selbst laden: Filament fragt sonst mit
-                        // distinct projects.* ab, und PostgreSQL kann die
+                        // Liste und Namen selbst laden: Filament fragt sonst
+                        // mit distinct projects.* ab, und PostgreSQL kann die
                         // json-Spalte tags nicht vergleichen.
                         ->options(fn () => Project::orderBy('title')->pluck('title', 'id'))
+                        ->getOptionLabelsUsing(fn (array $values) => Project::whereKey($values)->pluck('title', 'id'))
                         ->multiple(),
                 ]),
         ]);

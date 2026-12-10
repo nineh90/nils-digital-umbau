@@ -407,7 +407,11 @@ class RedaktionTest extends TestCase
     {
         $nutzer = $this->angemeldet();
         $gruppe = ServiceCategory::create(['slug' => 'ki-automatisierung', 'name' => 'KI-Automatisierung', 'position' => 0]);
-        Project::create(['slug' => 'lerndex', 'title' => 'Lerndex', 'type' => 'app', 'status' => 'live', 'description' => 'App.', 'tags' => ['KI']]);
+        $projekt = Project::create(['slug' => 'lerndex', 'title' => 'Lerndex', 'type' => 'app', 'status' => 'live', 'description' => 'App.', 'tags' => ['KI']]);
+
+        // Mit gewählter Verknüpfung: dann holt Filament auch die Namen.
+        $gruppe->projects()->attach($projekt);
+        Location::where('slug', 'hamburg')->first()->projects()->attach($projekt);
 
         $abfragen = [];
         DB::listen(function ($abfrage) use (&$abfragen) {
@@ -416,6 +420,11 @@ class RedaktionTest extends TestCase
 
         $this->actingAs($nutzer)->get("/admin/service-categories/{$gruppe->id}/edit")->assertOk()->assertSee('Lerndex');
         $this->actingAs($nutzer)->get('/admin/locations/hamburg/edit')->assertOk()->assertSee('Lerndex');
+
+        // Auch beim Speichern, dort werden die Namen erneut geholt.
+        Livewire::test(EditLocation::class, ['record' => 'hamburg'])
+            ->call('save')
+            ->assertHasNoFormErrors();
 
         $this->assertEmpty(array_filter($abfragen, fn ($sql) => str_contains($sql, 'distinct "projects".*')));
     }
