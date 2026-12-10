@@ -2,14 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Inquiries\Pages\EditInquiry;
 use App\Mail\ProjektanfrageEingang;
 use App\Models\Inquiry;
 use App\Models\Service;
 use App\Models\ServiceCategory;
+use App\Models\User;
 use App\Support\Fragebogen;
 use App\Support\Spamschutz;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
@@ -38,6 +41,9 @@ class ProjektanfrageTest extends TestCase
             ['extended-website', 2999, 429, 119, 149],
             ['shop-integration', 299, 39, 39, null],
             ['ki-chatbot', 799, 129, 49, 149],
+            // Apps gibt es nicht im Abo (NID-84).
+            ['app-prototyp', 1490, null, null, null],
+            ['app-ios-android', 5900, null, null, null],
         ] as $i => [$slug, $fest, $monat, $danach, $einrichtung]) {
             Service::create([
                 'service_category_id' => $gruppe->id,
@@ -274,14 +280,54 @@ class ProjektanfrageTest extends TestCase
             ],
         ]);
 
-        $this->actingAs(\App\Models\User::create([
+        $this->actingAs(User::create([
             'name' => 'Test', 'email' => 'test@nils-digital.de', 'password' => bcrypt('geheim'),
         ]));
 
         $this->get('/admin/inquiries')->assertOk()->assertSee('Projektfragebogen');
 
-        \Livewire\Livewire::test(\App\Filament\Resources\Inquiries\Pages\EditInquiry::class, ['record' => $anfrage->id])
+        Livewire::test(EditInquiry::class, ['record' => $anfrage->id])
             ->assertOk()
             ->assertSchemaStateSet(['richtpreis' => 'Einmalig zum Festpreis: ab 2.999 € – Hosting und Pflege kommen beim Festpreis getrennt dazu.']);
+    }
+
+    /*
+     * NID-89: Apps sind eine eigene Leistung. Kein Abo, also auch keine
+     * Frage danach – und der Preis kommt aus der App-Zeile der Preisliste,
+     * nicht aus einem Website-Paket.
+     */
+    public function test_app_ist_eine_eigene_leistung_ohne_abo(): void
+    {
+        Mail::fake();
+
+        $this->get('/projektanfrage')->assertSee('nicht Teil der Website-Pakete');
+
+        $this->post('/projektanfrage/vorhaben', ['vorhaben' => 'app'])->assertRedirect('/projektanfrage/details');
+        $this->get('/projektanfrage/details')->assertOk()->assertSee('Wie weit ist die Idee?');
+        $this->post('/projektanfrage/details', [
+            'stand' => 'geplant', 'nutzer' => 'kunden', 'funktionen' => ['benachrichtigungen'],
+            'beschreibung' => 'Termine buchen mit Erinnerung.',
+        ])->assertRedirect('/projektanfrage/rahmen');
+
+        $this->get('/projektanfrage/rahmen')->assertOk()->assertDontSee('Monatlich im Abo');
+        $this->post('/projektanfrage/rahmen', ['zeitrahmen' => 'quartal'])->assertRedirect('/projektanfrage/kontakt');
+        $this->post('/projektanfrage/kontakt', $this->kontakt());
+
+        $this->get('/projektanfrage/danke')
+            ->assertOk()
+            ->assertSee('ab 5.900 €')
+            ->assertDontSee('im Monat');
+
+        $anfrage = Inquiry::sole();
+        $this->assertSame(['Leistung app-ios-android'], $anfrage->details['preis']['leistungen']);
+        $this->assertNull($anfrage->details['preis']['monatlich']);
+    }
+
+    public function test_app_als_idee_beginnt_beim_prototyp(): void
+    {
+        $preis = Fragebogen::preis(['vorhaben' => 'app', 'stand' => 'idee']);
+
+        $this->assertSame(1490, $preis['festpreis']);
+        $this->assertSame(['Einmalig zum Festpreis'], array_column(Fragebogen::preisZeilen($preis), 'titel'));
     }
 }

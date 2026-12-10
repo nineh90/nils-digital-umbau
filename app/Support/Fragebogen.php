@@ -48,6 +48,10 @@ class Fragebogen
             'label' => 'Webanwendung oder Kundenportal',
             'text' => 'Mehr als eine Website: Anmeldung, Verwaltung, eigene Abläufe.',
         ],
+        'app' => [
+            'label' => 'App für Smartphone und Tablet',
+            'text' => 'Eine eigene App für iPhone und Android. Eine eigene Leistung, nicht Teil der Website-Pakete.',
+        ],
         'ki' => [
             'label' => 'KI-Automatisierung',
             'text' => 'Wiederkehrende Arbeit abgeben: Abläufe, Chatbot, Dokumente, E-Mails.',
@@ -62,7 +66,7 @@ class Fragebogen
      * Überschrift, Einleitung und Felder eines Schritts.
      *
      * @param  array<string, mixed>  $antworten  bisherige Antworten – der
-     *         zweite Schritt hängt vom ersten ab
+     *                                           zweite Schritt hängt vom ersten ab
      * @return array{ueberschrift: string, text: string, felder: list<array<string, mixed>>}
      */
     public static function schritt(string $schritt, array $antworten = []): array
@@ -80,34 +84,7 @@ class Fragebogen
                 ]],
             ],
             'details' => self::details($antworten['vorhaben'] ?? ''),
-            'rahmen' => [
-                'ueberschrift' => 'Wie soll es laufen?',
-                'text' => 'Zahlweise und Zeit – damit wir den Preis passend nennen können.',
-                'felder' => [
-                    [
-                        'name' => 'zahlweise',
-                        'typ' => 'auswahl',
-                        'frage' => 'Wie möchtest du zahlen?',
-                        'pflicht' => true,
-                        'optionen' => [
-                            'abo' => ['label' => 'Monatlich im Abo', 'text' => 'Kleine Einrichtung, danach ein fester Monatsbetrag. Pflege ist enthalten.'],
-                            'festpreis' => ['label' => 'Einmalig zum Festpreis', 'text' => 'Du zahlst die Erstellung auf einmal, die Seite gehört dir.'],
-                            'offen' => ['label' => 'Weiß ich noch nicht', 'text' => 'Wir nennen dir beide Preise.'],
-                        ],
-                    ],
-                    [
-                        'name' => 'zeitrahmen',
-                        'typ' => 'auswahl',
-                        'frage' => 'Bis wann soll es fertig sein?',
-                        'pflicht' => true,
-                        'optionen' => [
-                            'sofort' => ['label' => 'So schnell wie möglich'],
-                            'quartal' => ['label' => 'In den nächsten ein bis drei Monaten'],
-                            'flexibel' => ['label' => 'Ich bin flexibel'],
-                        ],
-                    ],
-                ],
-            ],
+            'rahmen' => self::rahmen($antworten['vorhaben'] ?? ''),
             'kontakt' => [
                 'ueberschrift' => 'Wohin dürfen wir antworten?',
                 'text' => 'Fast geschafft. Danach siehst du sofort deinen Richtpreis – und bekommst ihn per E-Mail.',
@@ -127,6 +104,56 @@ class Fragebogen
                 ],
             ],
         };
+    }
+
+    /**
+     * Zahlweise und Zeit.
+     *
+     * Apps gibt es nicht im Abo (NID-84): Entwicklung und Betrieb werden
+     * getrennt gebucht. Die Frage nach der Zahlweise entfällt dort, statt
+     * eine Antwort anzubieten, die wir am Ende nicht einlösen.
+     *
+     * @return array{ueberschrift: string, text: string, felder: list<array<string, mixed>>}
+     */
+    private static function rahmen(string $vorhaben): array
+    {
+        $zahlweise = [
+            'name' => 'zahlweise',
+            'typ' => 'auswahl',
+            'frage' => 'Wie möchtest du zahlen?',
+            'pflicht' => true,
+            'optionen' => [
+                'abo' => ['label' => 'Monatlich im Abo', 'text' => 'Kleine Einrichtung, danach ein fester Monatsbetrag. Pflege ist enthalten.'],
+                'festpreis' => ['label' => 'Einmalig zum Festpreis', 'text' => 'Du zahlst die Erstellung auf einmal, die Seite gehört dir.'],
+                'offen' => ['label' => 'Weiß ich noch nicht', 'text' => 'Wir nennen dir beide Preise.'],
+            ],
+        ];
+
+        $zeitrahmen = [
+            'name' => 'zeitrahmen',
+            'typ' => 'auswahl',
+            'frage' => 'Bis wann soll es fertig sein?',
+            'pflicht' => true,
+            'optionen' => [
+                'sofort' => ['label' => 'So schnell wie möglich'],
+                'quartal' => ['label' => 'In den nächsten ein bis drei Monaten'],
+                'flexibel' => ['label' => 'Ich bin flexibel'],
+            ],
+        ];
+
+        if ($vorhaben === 'app') {
+            return [
+                'ueberschrift' => 'Wann soll es losgehen?',
+                'text' => 'Apps entwickeln wir zum Festpreis, den Betrieb danach bucht ihr getrennt. Deshalb fragen wir hier nur nach der Zeit.',
+                'felder' => [$zeitrahmen],
+            ];
+        }
+
+        return [
+            'ueberschrift' => 'Wie soll es laufen?',
+            'text' => 'Zahlweise und Zeit – damit wir den Preis passend nennen können.',
+            'felder' => [$zahlweise, $zeitrahmen],
+        ];
     }
 
     /**
@@ -244,6 +271,48 @@ class Fragebogen
                         ],
                     ],
                     ['name' => 'beschreibung', 'typ' => 'absatz', 'frage' => 'Beschreib kurz, was die Anwendung tun soll', 'pflicht' => true, 'platzhalter' => 'Zum Beispiel: Kunden sollen Termine buchen und ihre Unterlagen hochladen können.'],
+                ],
+            ],
+            'app' => [
+                'ueberschrift' => 'Deine App',
+                'text' => 'Apps sind bei uns eine eigene Leistung mit eigenem Angebot – unabhängig von den Website-Paketen.',
+                'felder' => [
+                    [
+                        'name' => 'stand',
+                        'typ' => 'auswahl',
+                        'frage' => 'Wie weit ist die Idee?',
+                        'pflicht' => true,
+                        'optionen' => [
+                            'idee' => ['label' => 'Erst eine Idee', 'text' => 'Wir starten mit einem klickbaren Prototyp, an dem ihr die Idee prüfen könnt.', 'leistung' => 'app-prototyp'],
+                            'geplant' => ['label' => 'Klar umrissen', 'text' => 'Ihr wisst, was die App können soll – wir bauen sie für iPhone und Android.', 'leistung' => 'app-ios-android'],
+                        ],
+                    ],
+                    [
+                        'name' => 'nutzer',
+                        'typ' => 'auswahl',
+                        'frage' => 'Wer nutzt die App?',
+                        'pflicht' => true,
+                        'optionen' => [
+                            'intern' => ['label' => 'Nur wir im Betrieb'],
+                            'kunden' => ['label' => 'Unsere Kundinnen und Kunden'],
+                            'beide' => ['label' => 'Beide'],
+                        ],
+                    ],
+                    [
+                        'name' => 'funktionen',
+                        'typ' => 'mehrfach',
+                        'frage' => 'Was soll sie können?',
+                        'pflicht' => false,
+                        'optionen' => [
+                            'anmeldung' => ['label' => 'Anmeldung und Benutzerkonten'],
+                            'benachrichtigungen' => ['label' => 'Benachrichtigungen aufs Handy'],
+                            'offline' => ['label' => 'Ohne Internet funktionieren'],
+                            'zahlung' => ['label' => 'Bezahlen in der App'],
+                            'ki' => ['label' => 'KI-Funktionen'],
+                            'schnittstellen' => ['label' => 'Anbindung an andere Systeme'],
+                        ],
+                    ],
+                    ['name' => 'beschreibung', 'typ' => 'absatz', 'frage' => 'Beschreib kurz, was die App tun soll', 'pflicht' => true, 'platzhalter' => 'Zum Beispiel: Unsere Kunden sollen Termine buchen und Erinnerungen aufs Handy bekommen.'],
                 ],
             ],
             'ki' => [
