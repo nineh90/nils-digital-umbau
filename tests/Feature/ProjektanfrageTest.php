@@ -38,7 +38,8 @@ class ProjektanfrageTest extends TestCase
         foreach ([
             ['basic-website', 499, 99, 59, 149],
             ['standard-website', 999, 149, 59, 149],
-            ['extended-website', 2999, 429, 119, 149],
+            // Webanwendungen gibt es seit NID-84 nicht mehr im Abo.
+            ['extended-website', 2999, null, null, null],
             ['shop-integration', 299, 39, 39, null],
             ['ki-chatbot', 799, 129, 49, 149],
             // Apps gibt es nicht im Abo (NID-84).
@@ -175,10 +176,10 @@ class ProjektanfrageTest extends TestCase
         );
 
         $beide = Fragebogen::preisZeilen(Fragebogen::preis([
-            'vorhaben' => 'webanwendung', 'zahlweise' => 'offen',
+            'vorhaben' => 'website-neu', 'umfang' => 'onepager', 'zahlweise' => 'offen',
         ]));
 
-        $this->assertSame(['ab 429 € im Monat', 'ab 2.999 €'], array_column($beide, 'betrag'));
+        $this->assertSame(['ab 99 € im Monat', 'ab 499 €'], array_column($beide, 'betrag'));
     }
 
     /** Lieber kein Preis als ein erfundener. */
@@ -329,5 +330,18 @@ class ProjektanfrageTest extends TestCase
 
         $this->assertSame(1490, $preis['festpreis']);
         $this->assertSame(['Einmalig zum Festpreis'], array_column(Fragebogen::preisZeilen($preis), 'titel'));
+    }
+
+    public function test_webanwendung_fragt_nicht_nach_dem_abo(): void
+    {
+        $this->post('/projektanfrage/vorhaben', ['vorhaben' => 'webanwendung']);
+        $this->post('/projektanfrage/details', ['nutzer' => 'kunden', 'funktionen' => ['anmeldung'], 'beschreibung' => 'Portal.']);
+
+        $this->get('/projektanfrage/rahmen')->assertOk()->assertDontSee('Monatlich im Abo')->assertSee('Webanwendungen entwickeln wir zum Festpreis');
+
+        $this->assertSame(
+            ['ab 2.999 €'],
+            array_column(Fragebogen::preisZeilen(Fragebogen::preis(['vorhaben' => 'webanwendung'])), 'betrag'),
+        );
     }
 }

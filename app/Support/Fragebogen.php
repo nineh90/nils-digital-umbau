@@ -24,6 +24,9 @@ class Fragebogen
     /** @var list<string> */
     public const SCHRITTE = ['vorhaben', 'details', 'rahmen', 'kontakt'];
 
+    /** Vorhaben, die es nur zum Festpreis gibt – ohne Frage nach dem Abo. */
+    public const OHNE_ABO = ['webanwendung', 'app'];
+
     public const TITEL = [
         'vorhaben' => 'Vorhaben',
         'details' => 'Details',
@@ -109,9 +112,10 @@ class Fragebogen
     /**
      * Zahlweise und Zeit.
      *
-     * Apps gibt es nicht im Abo (NID-84): Entwicklung und Betrieb werden
-     * getrennt gebucht. Die Frage nach der Zahlweise entfällt dort, statt
-     * eine Antwort anzubieten, die wir am Ende nicht einlösen.
+     * Apps und Webanwendungen gibt es nicht im Abo (NID-84): Entwicklung
+     * und Betrieb werden getrennt gebucht. Die Frage nach der Zahlweise
+     * entfällt dort, statt eine Antwort anzubieten, die wir am Ende nicht
+     * einlösen.
      *
      * @return array{ueberschrift: string, text: string, felder: list<array<string, mixed>>}
      */
@@ -141,10 +145,10 @@ class Fragebogen
             ],
         ];
 
-        if ($vorhaben === 'app') {
+        if (in_array($vorhaben, self::OHNE_ABO, true)) {
             return [
                 'ueberschrift' => 'Wann soll es losgehen?',
-                'text' => 'Apps entwickeln wir zum Festpreis, den Betrieb danach bucht ihr getrennt. Deshalb fragen wir hier nur nach der Zeit.',
+                'text' => ($vorhaben === 'app' ? 'Apps' : 'Webanwendungen').' entwickeln wir zum Festpreis, den Betrieb danach bucht ihr getrennt. Deshalb fragen wir hier nur nach der Zeit.',
                 'felder' => [$zeitrahmen],
             ];
         }
