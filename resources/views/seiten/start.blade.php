@@ -78,38 +78,42 @@
                      Ab sm läuft die Spalte neben oder über dem Projektfenster
                      und wird wieder linksbündig. --}}
                 <div class="flug__text text-center sm:text-left">
-                    <p class="heroauftritt font-mono text-xs tracking-[0.2em] text-akzent uppercase">
-                        {{-- Zwei Gruppen statt eines durchlaufenden Satzes: auf
-                             schmalen Geräten bricht die Zeile sonst nach
-                             „Unternehmen" und lässt „& Selbstständige" allein
-                             stehen. So liegt der einzige mögliche Umbruch
-                             zwischen den beiden Hälften – auf breiten Geräten
-                             passen sie weiter in eine Zeile. --}}
-                        <span class="inline-block">Digitale Lösungen für</span>
-                        <span class="inline-block">Unternehmen &amp; Selbstständige</span>
-                    </p>
+                    {{-- Die Zeile über dem Spruch gehört zur Überschrift, damit
+                         die H1 sagt, was wir machen – der Spruch allein enthält
+                         kein Wort, nach dem jemand sucht (NID-77). Optisch
+                         bleibt sie die kleine Zeile darüber.
 
-                    {{-- Wortweise, damit sich die Überschrift aufbaut statt
-                         umzuschalten. Jedes Wort braucht dafür inline-block:
-                         auf einem reinen Inline-Element greift translate nicht.
+                         Zwei Gruppen statt eines durchlaufenden Satzes: auf
+                         schmalen Geräten liegt der einzige mögliche Umbruch
+                         zwischen den beiden Hälften, auf breiten Geräten
+                         passen sie in eine Zeile.
 
-                         Ausgeschrieben und nicht in der Schleife zerlegt – der
-                         Zeilenumbruch nach „Lösungen," ist gesetzt und nicht
-                         gerechnet, und das Akzentwort trägt eine eigene
-                         Farbe. --}}
-                    <h1 class="mt-5 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
-                        <span class="heroauftritt inline-block" style="--stufe: 1">Digitale</span>
-                        <span class="heroauftritt inline-block" style="--stufe: 2">Lösungen,</span><br>
-                        <span class="heroauftritt inline-block" style="--stufe: 3">die</span>
-                        <span class="heroauftritt inline-block" style="--stufe: 4">für</span>
-                        <span class="heroauftritt inline-block" style="--stufe: 5">euch</span>
-                        <span class="heroauftritt inline-block text-akzent" style="--stufe: 6">arbeiten</span>
+                         Den Spruch darunter wortweise, damit sich die
+                         Überschrift aufbaut statt umzuschalten. Jedes Wort
+                         braucht dafür inline-block: auf einem reinen
+                         Inline-Element greift translate nicht. Ausgeschrieben
+                         und nicht in der Schleife zerlegt – der Zeilenumbruch
+                         nach „Lösungen," ist gesetzt und nicht gerechnet, und
+                         das Akzentwort trägt eine eigene Farbe. --}}
+                    <h1>
+                        <span class="heroauftritt block font-mono text-xs font-normal leading-normal tracking-[0.2em] text-akzent uppercase">
+                            <span class="inline-block">Webentwicklung, Apps</span>
+                            <span class="inline-block">&amp; KI-Automatisierung</span>
+                        </span>
+                        <span class="mt-5 block text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
+                            <span class="heroauftritt inline-block" style="--stufe: 1">Digitale</span>
+                            <span class="heroauftritt inline-block" style="--stufe: 2">Lösungen,</span><br>
+                            <span class="heroauftritt inline-block" style="--stufe: 3">die</span>
+                            <span class="heroauftritt inline-block" style="--stufe: 4">für</span>
+                            <span class="heroauftritt inline-block" style="--stufe: 5">euch</span>
+                            <span class="heroauftritt inline-block text-akzent" style="--stufe: 6">arbeiten</span>
+                        </span>
                     </h1>
 
                     <p class="heroauftritt mx-auto mt-6 max-w-lg text-lg leading-relaxed text-text-leise sm:mx-0"
                        style="--stufe: 7">
-                        KI-Automatisierung, Webentwicklung und individuelle Apps.
-                        Ihr arbeitet direkt mit uns – feste Ansprechpartner, kurze Wege,
+                        Für Unternehmen und Selbstständige in Ibbenbüren, Münster,
+                        Osnabrück und deutschlandweit. Ihr arbeitet direkt mit uns – feste Ansprechpartner, kurze Wege,
                         kein anonymes Support-Team.
                     </p>
 

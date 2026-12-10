@@ -7,7 +7,7 @@
     technische.
 --}}
 
-<x-layouts.oeffentlich titel="Impressum" beschreibung="Impressum von Nils-Digital – Nils Nehring, Ibbenbüren.">
+<x-layouts.oeffentlich titel="Impressum" beschreibung="Impressum von Nils-Digital – Nils Nehring, Ibbenbüren." robots="noindex, follow">
 
     <x-seitenkopf ueberschrift="Impressum" />
 
@@ -67,7 +67,7 @@
   <p>
     Der Schutz deiner Daten ist mir wichtig. Personenbezogene Daten werden ausschließlich gemäß DSGVO verarbeitet.
     Details findest du in der vollständigen 
-    <a href="/pages/datenschutz.html"><strong>Datenschutzerklärung</strong></a>.
+    <a href="{{ route('datenschutz') }}"><strong>Datenschutzerklärung</strong></a>.
   </p>
 
   <p><strong>Kontaktformular:</strong><br>

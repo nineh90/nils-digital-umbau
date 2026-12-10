@@ -184,6 +184,29 @@ class SeitenTest extends TestCase
         $this->assertStringContainsString('/blog/kategorie/', $xml);
     }
 
+    public function test_rechtstexte_stehen_auf_noindex_und_nicht_in_der_sitemap(): void
+    {
+        // NID-77: Rechtstexte gehören nicht ins Suchergebnis. Beide Signale
+        // müssen zusammenpassen, sonst meldet die Search Console einen
+        // Widerspruch.
+        $xml = $this->get('/sitemap.xml')->getContent();
+
+        foreach (['/impressum', '/datenschutz', '/agb'] as $pfad) {
+            $this->get($pfad)->assertOk()->assertSee('<meta name="robots" content="noindex, follow">', false);
+            $this->assertStringNotContainsString(url($pfad).'<', $xml);
+        }
+    }
+
+    public function test_startseiten_ueberschrift_nennt_die_leistungen(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, '<h1'));
+        preg_match('/<h1.*?<\/h1>/s', $html, $treffer);
+        $this->assertStringContainsString('Webentwicklung, Apps', $treffer[0]);
+        $this->assertStringContainsString('KI-Automatisierung', $treffer[0]);
+    }
+
     public function test_projekte_ohne_fallstudie_stehen_nicht_in_der_sitemap(): void
     {
         // Kein Altprojekt hat bisher eine Fallstudie. Solche Seiten stehen auf

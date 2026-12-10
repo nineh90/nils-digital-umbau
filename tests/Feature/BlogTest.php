@@ -30,6 +30,27 @@ class BlogTest extends TestCase
         ], $werte));
     }
 
+    public function test_beitrag_verweist_auf_leistungen_und_fragebogen(): void
+    {
+        $this->beitrag();
+
+        $this->get('/blog/ein-beitrag')
+            ->assertOk()
+            ->assertSee('href="'.route('leistungen').'"', false)
+            ->assertSee('href="'.route('projektanfrage').'"', false);
+    }
+
+    public function test_kategorie_mit_leistungsgruppe_springt_direkt_dorthin(): void
+    {
+        $gruppe = \App\Models\ServiceCategory::create(['slug' => 'webseiten', 'name' => 'Webseiten', 'position' => 1]);
+        $beitrag = $this->beitrag();
+        $beitrag->category->update(['service_category_id' => $gruppe->id]);
+
+        $this->get('/blog/ein-beitrag')
+            ->assertOk()
+            ->assertSee('href="'.route('leistungen').'#gruppe-webseiten"', false);
+    }
+
     public function test_uebersicht_zeigt_veroeffentlichte_beitraege(): void
     {
         $this->beitrag();

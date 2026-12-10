@@ -14,7 +14,7 @@
     Rechtstext: Änderungen gibt Nils frei, nicht der, der gerade am Code sitzt.
 --}}
 
-<x-layouts.oeffentlich titel="Allgemeine Geschäftsbedingungen" beschreibung="Die AGB von Nils-Digital für Web- und Softwareprojekte – zum Festpreis und im monatlichen Abo.">
+<x-layouts.oeffentlich titel="Allgemeine Geschäftsbedingungen" beschreibung="Die AGB von Nils-Digital für Web- und Softwareprojekte – zum Festpreis und im monatlichen Abo." robots="noindex, follow">
 
     <x-seitenkopf ueberschrift="Allgemeine Geschäftsbedingungen" />
 

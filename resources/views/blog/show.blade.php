@@ -166,6 +166,34 @@
             </div>
         @endif
 
+        {{-- Verweis auf Leistungen und Fragebogen (NID-77). Die Beiträge
+             werden am häufigsten gefunden und führten bisher fast nie weiter.
+             Welche Leistung passt, legt die Kategorie fest; ohne Zuordnung
+             geht der Link an den Anfang der Leistungsseite. --}}
+        @php
+            $gruppe = $post->category?->leistungsgruppe;
+        @endphp
+        <aside class="mt-14 rounded-2xl border border-linie bg-karte p-6 sm:p-8" aria-labelledby="passende-leistung">
+            <p class="font-mono text-xs tracking-[0.2em] text-akzent uppercase">Für euer Vorhaben</p>
+            <h2 id="passende-leistung" class="mt-2 text-xl">
+                {{ $gruppe?->name ?? 'Webentwicklung, Apps & KI-Automatisierung' }}
+            </h2>
+            <p class="mt-3 leading-relaxed text-text-leise">
+                Was es kostet, steht offen auf der Leistungsseite. Wenn ihr schon eine Idee habt,
+                erzählt sie uns im Projektfragebogen.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{{ route('leistungen') }}{{ $gruppe ? '#gruppe-'.$gruppe->slug : '' }}"
+                   class="rounded-lg bg-akzent px-5 py-2.5 text-sm font-medium text-flaeche transition-colors hover:bg-akzent-hell">
+                    Leistungen &amp; Preise
+                </a>
+                <a href="{{ route('projektanfrage') }}"
+                   class="rounded-lg border border-akzent px-5 py-2.5 text-sm text-akzent transition-colors hover:bg-akzent hover:text-flaeche">
+                    Projekt anfragen
+                </a>
+            </div>
+        </aside>
+
         @if ($weitere->isNotEmpty())
             <section class="mt-16 border-t border-linie pt-10">
                 <h2 class="mb-6 text-xl">Weiterlesen</h2>

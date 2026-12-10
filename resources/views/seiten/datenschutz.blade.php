@@ -13,7 +13,7 @@
     Freigegeben wird er von Nils, nicht im Vorbeigehen beim Programmieren.
 --}}
 
-<x-layouts.oeffentlich titel="Datenschutzerklärung" beschreibung="Welche Daten beim Besuch von nils-digital.de anfallen, wofür sie gebraucht werden und welche Rechte du hast.">
+<x-layouts.oeffentlich titel="Datenschutzerklärung" beschreibung="Welche Daten beim Besuch von nils-digital.de anfallen, wofür sie gebraucht werden und welche Rechte du hast." robots="noindex, follow">
 
     <x-seitenkopf ueberschrift="Datenschutzerklärung" />
 

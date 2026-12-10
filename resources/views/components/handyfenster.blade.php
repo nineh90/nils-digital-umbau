@@ -21,6 +21,10 @@
 
     Bevorzugt der Handy-Screenshot; fehlt er, steht der obere Teil des
     Desktop-Screenshots da, damit das Telefon nie leer ist.
+
+    aria-hidden bleibt: für Screenreader wäre das dasselbe Projekt ein
+    zweites Mal. Der Alt-Text steht trotzdem da – für Suchmaschinen und für
+    den Fall, dass das Bild nicht lädt (NID-77).
 --}}
 
 @php
@@ -33,7 +37,7 @@
         @foreach ($projekte->values() as $i => $projekt)
             <div class="heldenstapel__blatt handyfenster__blatt" style="--stelle: {{ $i }}">
                 <img src="/{{ ltrim($projekt->image_mobile ?: $projekt->image, '/') }}"
-                     alt=""
+                     alt="Mobilansicht: {{ $projekt->title }}"
                      loading="lazy"
                      decoding="async"
                      class="handyfenster__bild">

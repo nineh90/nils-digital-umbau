@@ -1,5 +1,5 @@
 {
-    "erzeugt": "2026-11-29T10:21:58+01:00",
+    "erzeugt": "2026-12-10T19:46:06+01:00",
     "quelle": "http://localhost:8000",
     "tabellen": {
         "categories": [
@@ -11,7 +11,8 @@
                 "text_color": null,
                 "position": 0,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": null
             },
             {
                 "id": 2,
@@ -21,7 +22,8 @@
                 "text_color": null,
                 "position": 1,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": null
             },
             {
                 "id": 3,
@@ -31,7 +33,8 @@
                 "text_color": null,
                 "position": 2,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": null
             },
             {
                 "id": 4,
@@ -41,7 +44,8 @@
                 "text_color": null,
                 "position": 3,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": null
             },
             {
                 "id": 5,
@@ -51,7 +55,8 @@
                 "text_color": null,
                 "position": 4,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": null
             },
             {
                 "id": 6,
@@ -61,7 +66,8 @@
                 "text_color": null,
                 "position": 5,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": 2
             },
             {
                 "id": 7,
@@ -71,7 +77,8 @@
                 "text_color": "#0a1a1f",
                 "position": 6,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": null
             },
             {
                 "id": 8,
@@ -81,7 +88,8 @@
                 "text_color": null,
                 "position": 7,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": null
             },
             {
                 "id": 9,
@@ -91,7 +99,8 @@
                 "text_color": null,
                 "position": 8,
                 "created_at": "2026-08-31 22:01:08",
-                "updated_at": "2026-08-31 22:01:08"
+                "updated_at": "2026-08-31 22:01:08",
+                "service_category_id": null
             }
         ],
         "posts": [

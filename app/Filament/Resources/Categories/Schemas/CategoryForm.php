@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Categories\Schemas;
 
 use Filament\Forms\Components\ColorPicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -49,6 +50,16 @@ class CategoryForm
                     ColorPicker::make('text_color')
                         ->label('Schrift')
                         ->helperText('Leer lassen für Weiß.'),
+                ]),
+
+            Section::make('Verweis unter den Beiträgen')
+                ->description('Unter jedem Beitrag steht ein Kasten mit „Leistungen & Preise" und „Projekt anfragen".')
+                ->schema([
+                    Select::make('service_category_id')
+                        ->label('Passende Leistung')
+                        ->relationship('leistungsgruppe', 'name')
+                        ->placeholder('Keine – auf die ganze Leistungsseite')
+                        ->helperText('Ist eine Gruppe gewählt, trägt der Kasten ihren Namen und der Link springt direkt zu ihr.'),
                 ]),
 
             TextInput::make('position')

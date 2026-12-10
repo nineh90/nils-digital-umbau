@@ -30,9 +30,9 @@ class SitemapController extends Controller
             ['kontakt', 'yearly', '0.7'],
             ['projektanfrage', 'yearly', '0.6'],
             ['termine', 'yearly', '0.6'],
-            ['impressum', 'yearly', '0.2'],
-            ['datenschutz', 'yearly', '0.2'],
-            ['agb', 'yearly', '0.2'],
+            // Impressum, Datenschutz und AGB fehlen bewusst: sie stehen auf
+            // noindex (NID-77), und eine Sitemap, die gesperrte Seiten meldet,
+            // widerspricht sich selbst.
         ] as [$route, $frequenz, $gewicht]) {
             $eintraege->push(['url' => route($route), 'datum' => null, 'frequenz' => $frequenz, 'gewicht' => $gewicht]);
         }
