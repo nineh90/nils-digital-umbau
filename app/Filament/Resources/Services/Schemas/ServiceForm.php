@@ -55,6 +55,11 @@ class ServiceForm
                         ->label('Reihenfolge')
                         ->numeric()
                         ->default(0),
+
+                    TextInput::make('demo_url')
+                        ->label('Demo')
+                        ->placeholder('/demo/onepager')
+                        ->helperText('Adresse einer Beispielseite zu dieser Leistung. Ist sie gesetzt, steht auf der Leistungsseite „Demo ansehen“.'),
                 ]),
 
             Section::make('Einmalpreis')

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\KontaktController;
 use App\Http\Controllers\PageController;
@@ -62,6 +63,15 @@ Route::get('/projekte', [ProjectController::class, 'index'])->name('projekte');
 Route::get('/projekte/{project}', [ProjectController::class, 'show'])->name('projekte.show');
 
 /* Maschinenlesbares. */
+/*
+ * Demoseiten je Website-Paket (NID-85). Erfundene Betriebe, noindex, nicht in
+ * der Sitemap.
+ */
+Route::get('/demo/pro/aktuelles/{beitrag}', [DemoController::class, 'beitrag'])->name('demo.pro.beitrag');
+Route::get('/demo/{paket}/{seite?}', [DemoController::class, 'zeigen'])
+    ->whereIn('paket', array_keys(DemoController::PAKETE))
+    ->name('demo');
+
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 

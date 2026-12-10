@@ -1,0 +1,615 @@
+/*
+ * Demoseiten (NID-85).
+ *
+ * Bewusst ein eigenes Stylesheet und nicht app.css: jede Demo soll aussehen
+ * wie die Seite eines anderen Betriebs, nicht wie Nils-Digital in einer
+ * anderen Farbe. Deshalb auch kein Tailwind und keine Marken-Tokens – nur
+ * der Streifen oben trägt die Farben von Nils-Digital, weil er zu uns gehört
+ * und nicht zum erfundenen Betrieb.
+ *
+ * Jede Demo setzt ihre Farben als Custom Properties auf ihrer Klasse am
+ * <body>. Schriften sind Systemschriften: drei weitere Schriftfamilien nur
+ * für Muster wären Gewicht, das auch die echte Seite mitschleppen müsste.
+ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --streifen-grund: #0d1117;
+    --streifen-text: #f9fafb;
+    --streifen-leise: #9ca3af;
+    --streifen-akzent: #00bcd4;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Sprungziele nicht unter dem mitlaufenden Streifen verstecken */
+    scroll-padding-top: 3rem;
+}
+
+body {
+    margin: 0;
+    background: var(--grund);
+    color: var(--text);
+    font-family: var(--schrift);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--akzent);
+}
+
+:focus-visible {
+    outline: 3px solid var(--akzent);
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 0.5em;
+    font-family: var(--ueberschrift);
+    line-height: 1.15;
+    color: var(--ueberschrift-farbe, var(--text));
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+.sprunglink {
+    position: absolute;
+    left: -9999px;
+}
+
+.sprunglink:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: #fff;
+    color: #000;
+}
+
+.breite {
+    width: min(1120px, 100% - 2.5rem);
+    margin-inline: auto;
+}
+
+.abschnitt {
+    padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.abschnitt--abgesetzt {
+    background: var(--grund-2);
+}
+
+.raster {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.zweispaltig {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+}
+
+@media (min-width: 860px) {
+    .zweispaltig {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.knopf {
+    display: inline-block;
+    padding: 0.8em 1.6em;
+    border: 2px solid var(--akzent);
+    border-radius: var(--rundung);
+    background: var(--akzent);
+    color: var(--auf-akzent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.knopf:hover {
+    background: transparent;
+    color: var(--akzent);
+}
+
+.knopf--hell {
+    background: transparent;
+    color: inherit;
+    border-color: currentColor;
+}
+
+.karte {
+    overflow: hidden;
+    border-radius: var(--rundung);
+    background: var(--karte);
+    box-shadow: var(--schatten);
+}
+
+.karte__text {
+    padding: 1.5rem;
+}
+
+.karte__text p:last-child {
+    margin-bottom: 0;
+}
+
+.leise {
+    color: var(--leise);
+}
+
+/* -------------------------------------------------------------------------
+ * Der Streifen von Nils-Digital
+ *
+ * <details>, damit er sich ohne JavaScript ein- und ausklappen lässt.
+ * Zugeklappt bleibt eine Zeile stehen: Paket und Preis. Die Demo soll
+ * wirken, aber niemand soll sie für eine echte Seite halten.
+ * ---------------------------------------------------------------------- */
+
+.streifen {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--streifen-grund);
+    color: var(--streifen-text);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Aufgeklappt läuft er nicht mit – sonst deckt er beim Lesen ein Viertel
+   des Bildschirms zu. */
+.streifen[open] {
+    position: relative;
+}
+
+.streifen summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+}
+
+.streifen summary::-webkit-details-marker {
+    display: none;
+}
+
+.streifen__marke {
+    color: var(--streifen-akzent);
+    font-weight: 600;
+}
+
+.streifen__preis {
+    color: var(--streifen-akzent);
+}
+
+.streifen__mehr {
+    color: var(--streifen-leise);
+    text-decoration: underline;
+}
+
+.streifen[open] .streifen__mehr {
+    display: none;
+}
+
+.streifen__inhalt {
+    width: min(760px, 100% - 2rem);
+    margin-inline: auto;
+    padding-bottom: 1rem;
+    color: var(--streifen-leise);
+    text-align: center;
+}
+
+.streifen__inhalt strong {
+    color: var(--streifen-text);
+}
+
+.streifen__inhalt a {
+    color: var(--streifen-akzent);
+}
+
+.streifen__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+/* Vermerk an Dingen, die nicht im Paket stecken */
+.extra {
+    display: inline-block;
+    margin-left: 0.5em;
+    padding: 0.15em 0.6em;
+    border-radius: 999px;
+    background: var(--streifen-grund);
+    color: var(--streifen-akzent);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+ * Kopf und Fuß der Demos
+ * ---------------------------------------------------------------------- */
+
+.kopf {
+    background: var(--kopf-grund, var(--grund));
+    color: var(--kopf-text, var(--text));
+    border-bottom: 1px solid var(--linie);
+}
+
+.kopf__innen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.1rem;
+}
+
+.kopf__marke {
+    color: inherit;
+    font-family: var(--ueberschrift);
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.kopf__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kopf__nav a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.kopf__nav a:hover,
+.kopf__nav a[aria-current='page'] {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-color: var(--akzent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.fuss {
+    padding-block: 3rem;
+    background: var(--fuss-grund);
+    color: var(--fuss-text);
+    font-size: 0.95rem;
+}
+
+.fuss a {
+    color: inherit;
+}
+
+.fuss h3 {
+    color: inherit;
+    font-size: 1.05rem;
+}
+
+/* -------------------------------------------------------------------------
+ * Formulare – in der Demo verschickt keins etwas
+ * ---------------------------------------------------------------------- */
+
+.formular {
+    display: grid;
+    gap: 1rem;
+}
+
+.formular label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+
+.formular input,
+.formular textarea,
+.formular select {
+    width: 100%;
+    padding: 0.75em 0.9em;
+    border: 1px solid var(--linie);
+    border-radius: calc(var(--rundung) / 2);
+    background: var(--karte);
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+}
+
+.formular button[disabled] {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================================================
+ * Café Lindenblüte – Onepager
+ * ====================================================================== */
+
+.demo-cafe {
+    --grund: #f8f3ea;
+    --grund-2: #efe5d5;
+    --karte: #fffdf8;
+    --text: #3b2a20;
+    --leise: #7a6352;
+    --akzent: #b5532e;
+    --auf-akzent: #fffdf8;
+    --linie: #e2d4bf;
+    --rundung: 4px;
+    --schatten: 0 1px 2px rgb(59 42 32 / 0.08);
+    --schrift: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    --ueberschrift: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    --fuss-grund: #3b2a20;
+    --fuss-text: #efe5d5;
+}
+
+.cafe-held {
+    position: relative;
+    display: grid;
+    min-height: min(78vh, 720px);
+    place-items: end start;
+    color: #fffdf8;
+}
+
+.cafe-held img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cafe-held::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(40 26 18 / 0.85), rgb(40 26 18 / 0.1) 70%);
+}
+
+.cafe-held__text {
+    position: relative;
+    z-index: 1;
+    padding-block: 3rem;
+}
+
+.cafe-held h1 {
+    color: inherit;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.cafe-held p {
+    max-width: 34rem;
+    font-size: 1.2rem;
+}
+
+.karte-speisen {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.karte-speisen li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+}
+
+.karte-speisen li::after {
+    content: '';
+    order: 1;
+    flex: 1;
+    border-bottom: 1px dotted var(--linie);
+}
+
+.karte-speisen span:last-child {
+    order: 2;
+    font-variant-numeric: tabular-nums;
+}
+
+.zeiten {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 1.5rem;
+    margin: 0;
+}
+
+.zeiten dt {
+    font-weight: 700;
+}
+
+.zeiten dd {
+    margin: 0;
+}
+
+/* =========================================================================
+ * Tischlerei Eichholz – Standard
+ * ====================================================================== */
+
+.demo-tischlerei {
+    --grund: #f4f1ec;
+    --grund-2: #e8e2d8;
+    --karte: #ffffff;
+    --text: #23262a;
+    --leise: #5f646b;
+    --akzent: #a86a2c;
+    --auf-akzent: #ffffff;
+    --linie: #d6cfc4;
+    --rundung: 0;
+    --schatten: none;
+    --schrift: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --ueberschrift: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+    --kopf-grund: #23262a;
+    --kopf-text: #f4f1ec;
+    --fuss-grund: #23262a;
+    --fuss-text: #cfc8bd;
+}
+
+.demo-tischlerei h1,
+.demo-tischlerei h2 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+}
+
+.demo-tischlerei .kopf__marke {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.holz-held {
+    display: grid;
+    background: #23262a;
+    color: #f4f1ec;
+}
+
+@media (min-width: 860px) {
+    .holz-held {
+        grid-template-columns: 5fr 6fr;
+    }
+}
+
+.holz-held__text {
+    align-self: center;
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.holz-held h1 {
+    color: inherit;
+}
+
+.holz-held img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+}
+
+.holz-zahl {
+    display: block;
+    color: var(--akzent);
+    font-family: var(--ueberschrift);
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.holz-leistung {
+    border-top: 4px solid var(--akzent);
+}
+
+/* =========================================================================
+ * Hausarztpraxis am Stadtpark – Pro
+ * ====================================================================== */
+
+.demo-praxis {
+    --grund: #ffffff;
+    --grund-2: #eef6f5;
+    --karte: #ffffff;
+    --text: #1d2b36;
+    --leise: #557080;
+    --akzent: #1b6e86;
+    --auf-akzent: #ffffff;
+    --linie: #d5e3e6;
+    --rundung: 14px;
+    --schatten: 0 6px 24px rgb(29 43 54 / 0.08);
+    --schrift: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --ueberschrift: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --ueberschrift-farbe: #12475a;
+    --fuss-grund: #12475a;
+    --fuss-text: #d9ecef;
+}
+
+.demo-praxis h1,
+.demo-praxis h2 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.praxis-held {
+    background: var(--grund-2);
+}
+
+.praxis-held img {
+    border-radius: var(--rundung);
+    box-shadow: var(--schatten);
+}
+
+.praxis-hinweis {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--akzent);
+    border-radius: 0 var(--rundung) var(--rundung) 0;
+    background: var(--grund-2);
+}
+
+.praxis-datum {
+    color: var(--leise);
+    font-size: 0.9rem;
+}
+
+.fliesstext {
+    max-width: 44rem;
+}
+
+.fliesstext ul {
+    padding-left: 1.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

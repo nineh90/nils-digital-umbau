@@ -1,5 +1,5 @@
 {
-    "erzeugt": "2026-12-10T20:54:06+01:00",
+    "erzeugt": "2026-12-10T21:02:59+01:00",
     "quelle": "http://localhost:8000",
     "tabellen": {
         "categories": [
@@ -1117,7 +1117,8 @@
                 "term_months": 12,
                 "renewal_price": 29,
                 "setup_fee": 149,
-                "subscription_includes": "Betrieb, Überwachung und Anpassung der Abläufe, wenn sich etwas ändert."
+                "subscription_includes": "Betrieb, Überwachung und Anpassung der Abläufe, wenn sich etwas ändert.",
+                "demo_url": null
             },
             {
                 "id": 2,
@@ -1135,7 +1136,8 @@
                 "term_months": 12,
                 "renewal_price": 49,
                 "setup_fee": 149,
-                "subscription_includes": "Betrieb, Überwachung, laufendes Nachtrainieren mit neuen Inhalten."
+                "subscription_includes": "Betrieb, Überwachung, laufendes Nachtrainieren mit neuen Inhalten.",
+                "demo_url": null
             },
             {
                 "id": 3,
@@ -1153,7 +1155,8 @@
                 "term_months": 12,
                 "renewal_price": 29,
                 "setup_fee": 149,
-                "subscription_includes": "Betrieb, Überwachung und Anpassung an neue Formulare oder Vorlagen."
+                "subscription_includes": "Betrieb, Überwachung und Anpassung an neue Formulare oder Vorlagen.",
+                "demo_url": null
             },
             {
                 "id": 4,
@@ -1171,7 +1174,8 @@
                 "term_months": 12,
                 "renewal_price": 59,
                 "setup_fee": 149,
-                "subscription_includes": "Betrieb, Überwachung und laufende Weiterentwicklung nach Absprache."
+                "subscription_includes": "Betrieb, Überwachung und laufende Weiterentwicklung nach Absprache.",
+                "demo_url": null
             },
             {
                 "id": 5,
@@ -1189,7 +1193,8 @@
                 "term_months": 12,
                 "renewal_price": 59,
                 "setup_fee": 149,
-                "subscription_includes": "Hosting, Pflege und Updates, eine Änderung im Monat, Ansprechpartner per E-Mail."
+                "subscription_includes": "Hosting, Pflege und Updates, eine Änderung im Monat, Ansprechpartner per E-Mail.",
+                "demo_url": "/demo/onepager"
             },
             {
                 "id": 6,
@@ -1207,7 +1212,8 @@
                 "term_months": 12,
                 "renewal_price": 59,
                 "setup_fee": 149,
-                "subscription_includes": "Hosting, Pflege und Updates, zwei Änderungen im Monat, Ansprechpartner per E-Mail."
+                "subscription_includes": "Hosting, Pflege und Updates, zwei Änderungen im Monat, Ansprechpartner per E-Mail.",
+                "demo_url": "/demo/standard"
             },
             {
                 "id": 7,
@@ -1225,7 +1231,8 @@
                 "term_months": 12,
                 "renewal_price": 59,
                 "setup_fee": 149,
-                "subscription_includes": "Hosting, Pflege und Updates, vier Änderungen im Monat, Ansprechpartner per E-Mail und Telefon."
+                "subscription_includes": "Hosting, Pflege und Updates, vier Änderungen im Monat, Ansprechpartner per E-Mail und Telefon.",
+                "demo_url": "/demo/pro"
             },
             {
                 "id": 8,
@@ -1243,7 +1250,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 9,
@@ -1261,7 +1269,8 @@
                 "term_months": 12,
                 "renewal_price": 39,
                 "setup_fee": null,
-                "subscription_includes": "Betrieb der Shop-Anbindung, Pflege der Zahlungsarten, Produktänderungen nach Absprache."
+                "subscription_includes": "Betrieb der Shop-Anbindung, Pflege der Zahlungsarten, Produktänderungen nach Absprache.",
+                "demo_url": null
             },
             {
                 "id": 10,
@@ -1279,7 +1288,8 @@
                 "term_months": 12,
                 "renewal_price": 29,
                 "setup_fee": null,
-                "subscription_includes": "Betrieb des Blogsystems, Pflege der Redaktion, Unterstützung beim Veröffentlichen."
+                "subscription_includes": "Betrieb des Blogsystems, Pflege der Redaktion, Unterstützung beim Veröffentlichen.",
+                "demo_url": null
             },
             {
                 "id": 11,
@@ -1297,7 +1307,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 12,
@@ -1315,7 +1326,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 13,
@@ -1333,7 +1345,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 14,
@@ -1351,7 +1364,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 15,
@@ -1369,7 +1383,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 16,
@@ -1387,7 +1402,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 17,
@@ -1405,7 +1421,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 18,
@@ -1423,7 +1440,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             },
             {
                 "id": 19,
@@ -1441,7 +1459,8 @@
                 "term_months": null,
                 "renewal_price": null,
                 "setup_fee": null,
-                "subscription_includes": null
+                "subscription_includes": null,
+                "demo_url": null
             }
         ],
         "reviews": [

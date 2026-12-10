@@ -152,6 +152,15 @@
                                     </p>
                                 @endif
                             </div>
+
+                            {{-- Demo des Pakets (NID-85), Adresse aus der Redaktion. --}}
+                            @if ($leistung->demo_url)
+                                <a href="{{ $leistung->demo_url }}"
+                                   class="mt-5 inline-flex items-center gap-2 self-start rounded-lg border border-akzent px-4 py-2 text-sm text-akzent transition-colors hover:bg-akzent hover:text-flaeche">
+                                    Demo ansehen
+                                    <x-symbol name="pfeil-rechts" klasse="h-4 w-4" />
+                                </a>
+                            @endif
                         </article>
                     @endforeach
                 </div>
