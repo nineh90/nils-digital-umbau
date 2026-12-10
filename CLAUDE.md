@@ -63,7 +63,7 @@ werden**.
 ```bash
 php artisan serve      # → http://localhost:8000
 npm run dev            # Vite, Assets + HMR
-php artisan test       # 199 Tests
+php artisan test       # 209 Tests
 ```
 
 Beides muss laufen: ohne Vite fehlen Stylesheet und Schriften.
@@ -224,10 +224,12 @@ veröffentlicht), `vorschau_url`, `vorschau_gueltig_bis`. `status`, `published_a
   überlebt nur das Volume. `nd:inhalt-ausgeben` meldet solche Pfade lokal als Warnung; für
   Sunnys Entwürfe ist das richtig so.
 - **Achtung beim Einlesen:** Sunnys Entwürfe gibt es nur in der Server-Datenbank.
-  `nd:inhalt-einlesen` ersetzt die Tabelle `posts` vollständig – solange lokal die Wahrheit ist,
-  wären die Entwürfe danach weg (nur noch in der `vorher-…`-Sicherung). Vor jedem Einlesen
-  deshalb `GET /api/sunny/beitraege?status=draft` prüfen und offene Entwürfe erst lokal
-  nachziehen.
+  `nd:inhalt-einlesen` ersetzt `posts` vollständig. Seit NID-83 hält der Befehl deshalb an,
+  wenn auf dem Ziel Entwürfe liegen, die die Datei nicht kennt (Abgleich über `id` **und**
+  `slug`) – auch mit `--force`. Weiter geht es erst, wenn sie lokal nachgezogen sind, oder mit
+  `--entwuerfe-verwerfen`. Was `posts` gar nicht braucht, geht ohne: `--nur=services,service_categories`
+  ersetzt nur diese Tabellen. Elterntabellen gehen nur mit ihren Kindern
+  (`App\Support\Inhalt::ABHAENGIG`), also `categories` nur zusammen mit `posts`.
 - **Token:** `BLOG_API_TOKEN` in `/docker/nils-digital-web/deploy/.env`, die Compose-Datei
   reicht ihn durch. Danach `docker compose up -d` im Deploy-Ordner.
 

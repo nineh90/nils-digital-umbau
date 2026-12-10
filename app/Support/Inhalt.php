@@ -26,6 +26,49 @@ class Inhalt
     ];
 
     /**
+     * Wer wen braucht (NID-83): Elterntabelle => Tabellen, die auf sie zeigen.
+     *
+     * Wird nur ein Teil eingelesen, muss jede gewählte Elterntabelle ihre
+     * Kinder mitnehmen. Sonst leerte das Einlesen eine Tabelle, auf die noch
+     * Zeilen zeigen, die stehen bleiben – auf PostgreSQL scheitert das am
+     * Fremdschlüssel, auf SQLite bliebe es still kaputt.
+     *
+     * @var array<string, list<string>>
+     */
+    public const ABHAENGIG = [
+        'categories' => ['posts'],
+        'posts' => ['post_links', 'products', 'post_project'],
+        'projects' => ['post_project'],
+        'service_categories' => ['services'],
+    ];
+
+    /**
+     * Prüft eine Auswahl von Tabellen und bringt sie in die Reihenfolge von
+     * TABELLEN. Liefert die Fehler als Sätze, leer heißt in Ordnung.
+     *
+     * @param  list<string>  $auswahl
+     * @return array{0: list<string>, 1: list<string>}
+     */
+    public static function auswahl(array $auswahl): array
+    {
+        $fehler = [];
+
+        foreach (array_diff($auswahl, self::TABELLEN) as $unbekannt) {
+            $fehler[] = "{$unbekannt} gehört nicht zu den Inhaltstabellen.";
+        }
+
+        foreach ($auswahl as $tabelle) {
+            $fehlend = array_diff(self::ABHAENGIG[$tabelle] ?? [], $auswahl);
+
+            if ($fehlend !== []) {
+                $fehler[] = "{$tabelle} geht nur zusammen mit ".implode(', ', $fehlend).'.';
+            }
+        }
+
+        return [array_values(array_intersect(self::TABELLEN, $auswahl)), $fehler];
+    }
+
+    /**
      * Tabellen, die bewusst draußen bleiben.
      *
      * users steht ganz oben und aus einem harten Grund: lokal liegt dort der

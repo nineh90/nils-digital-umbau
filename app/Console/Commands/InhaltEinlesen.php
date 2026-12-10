@@ -23,6 +23,8 @@ class InhaltEinlesen extends Command
 {
     protected $signature = 'nd:inhalt-einlesen
                             {--datei= : Quelldatei (Vorgabe: database/inhalt/inhalt.json)}
+                            {--nur= : Nur diese Tabellen ersetzen, durch Komma getrennt (z. B. services,service_categories)}
+                            {--entwuerfe-verwerfen : Entwürfe, die es nur hier gibt, bewusst mit ersetzen}
                             {--ohne-sicherung : Vorherigen Stand nicht wegschreiben}
                             {--force : Ohne Rückfrage ausführen}';
 
@@ -46,10 +48,41 @@ class InhaltEinlesen extends Command
             return self::FAILURE;
         }
 
+        /*
+         * Teilweise einlesen (NID-83). Der häufigste Fall ist eine neue
+         * Preisliste: dafür muss posts nicht angefasst werden – und auf dem
+         * Server liegen dort Sunnys Entwürfe, die es nur dort gibt.
+         */
+        $tabellen = Inhalt::TABELLEN;
+
+        if ($this->option('nur')) {
+            [$tabellen, $fehler] = Inhalt::auswahl(array_values(array_filter(array_map('trim', explode(',', $this->option('nur'))))));
+
+            if ($fehler !== []) {
+                foreach ($fehler as $satz) {
+                    $this->error($satz);
+                }
+
+                return self::FAILURE;
+            }
+        }
+
+        foreach ($tabellen as $tabelle) {
+            if (! array_key_exists($tabelle, $daten['tabellen'])) {
+                $this->error("{$tabelle} fehlt in der Datei – sie würde geleert und nicht wieder befüllt.");
+
+                return self::FAILURE;
+            }
+        }
+
+        if (in_array('posts', $tabellen, true) && ! $this->entwuerfeGeschuetzt($daten)) {
+            return self::FAILURE;
+        }
+
         $this->line('Datei vom '.($daten['erzeugt'] ?? 'unbekannt').', erzeugt auf '.($daten['quelle'] ?? 'unbekannt'));
         $this->newLine();
 
-        foreach (Inhalt::TABELLEN as $tabelle) {
+        foreach ($tabellen as $tabelle) {
             $this->line(sprintf(
                 '  %-20s %4d hier  →  %4d aus der Datei',
                 $tabelle,
@@ -71,14 +104,14 @@ class InhaltEinlesen extends Command
         }
 
         try {
-            DB::transaction(function () use ($daten) {
+            DB::transaction(function () use ($daten, $tabellen) {
                 // Rückwärts leeren: Kinder vor Eltern, sonst hängt ein
                 // Fremdschlüssel an einer Zeile, die es nicht mehr gibt.
-                foreach (array_reverse(Inhalt::TABELLEN) as $tabelle) {
+                foreach (array_reverse($tabellen) as $tabelle) {
                     DB::table($tabelle)->delete();
                 }
 
-                foreach (Inhalt::TABELLEN as $tabelle) {
+                foreach ($tabellen as $tabelle) {
                     $zeilen = $daten['tabellen'][$tabelle] ?? [];
 
                     foreach (array_chunk($zeilen, 200) as $haeufchen) {
@@ -94,7 +127,7 @@ class InhaltEinlesen extends Command
             return self::FAILURE;
         }
 
-        $this->zaehlerNachziehen();
+        $this->zaehlerNachziehen($tabellen);
 
         $this->newLine();
         $this->info('Inhalte übernommen.');
@@ -111,13 +144,14 @@ class InhaltEinlesen extends Command
      * niemand mehr an den Transfer denkt. SQLite zieht seinen Zähler beim
      * Einfügen selbst nach, dort ist nichts zu tun.
      */
-    private function zaehlerNachziehen(): void
+    /** @param  list<string>  $tabellen */
+    private function zaehlerNachziehen(array $tabellen): void
     {
         if (DB::getDriverName() !== 'pgsql') {
             return;
         }
 
-        foreach (Inhalt::TABELLEN as $tabelle) {
+        foreach ($tabellen as $tabelle) {
             // post_project hat keine eigene id-Spalte – und selbst wo eine ist,
             // muss nicht zwingend eine Sequenz daran hängen. setval(NULL, …)
             // wäre ein Fehler, also erst fragen.
@@ -138,6 +172,44 @@ class InhaltEinlesen extends Command
         }
 
         $this->line('  Sequenzen nachgezogen.');
+    }
+
+    /**
+     * Hält an, wenn hier Entwürfe liegen, die die Datei nicht kennt.
+     *
+     * Sunny legt Entwürfe über die Schnittstelle direkt auf dem Server an.
+     * Lokal gibt es sie nicht, also auch nicht in der Datei – ein Einlesen
+     * von posts löschte sie, und die Sicherung im Container überlebt den
+     * nächsten Deploy nicht. Erst nach --entwuerfe-verwerfen geht es weiter.
+     *
+     * @param  array{tabellen: array<string, list<array<string, mixed>>>}  $daten
+     */
+    private function entwuerfeGeschuetzt(array $daten): bool
+    {
+        // Über id und slug zugleich: lokal kann längst ein anderer Beitrag
+        // dieselbe id tragen wie ein Entwurf, den es nur hier gibt.
+        $bekannt = collect($daten['tabellen']['posts'] ?? [])
+            ->map(fn ($zeile) => $zeile['id'].'|'.$zeile['slug'])
+            ->flip();
+
+        $nurHier = DB::table('posts')
+            ->where('status', 'draft')
+            ->orderBy('id')
+            ->get(['id', 'slug', 'title'])
+            ->reject(fn ($entwurf) => $bekannt->has($entwurf->id.'|'.$entwurf->slug));
+
+        if ($nurHier->isEmpty() || $this->option('entwuerfe-verwerfen')) {
+            return true;
+        }
+
+        $this->error("Hier liegen {$nurHier->count()} Entwürfe, die die Datei nicht kennt:");
+        foreach ($nurHier as $entwurf) {
+            $this->line("  #{$entwurf->id} {$entwurf->title}");
+        }
+        $this->line('Erst lokal nachziehen und neu ausgeben – oder ohne posts einlesen (--nur=…).');
+        $this->line('Wer sie wirklich verwerfen will: --entwuerfe-verwerfen.');
+
+        return false;
     }
 
     /** Schreibt den bisherigen Stand daneben, damit es einen Weg zurück gibt. */

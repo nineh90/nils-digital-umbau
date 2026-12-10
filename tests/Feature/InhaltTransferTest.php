@@ -210,4 +210,127 @@ class InhaltTransferTest extends TestCase
         );
         $this->assertSame($vorher, Post::count());
     }
+
+    /**
+     * Legt einen Entwurf an, wie Sunny ihn über die Schnittstelle schreibt:
+     * nur hier, nicht in der Datei.
+     */
+    private function entwurfNurHier(): Post
+    {
+        return Post::create([
+            'category_id' => Post::first()->category_id,
+            'slug' => 'entwurf-von-sunny',
+            'title' => 'Entwurf von Sunny',
+            'teaser' => 'Kurzfassung.',
+            'content' => 'Text.',
+            'status' => 'draft',
+        ]);
+    }
+
+    /*
+     * NID-83: Eine neue Preisliste muss auf den Server, ohne posts anzufassen.
+     */
+    public function test_nur_ausgewaehlte_tabellen_werden_ersetzt(): void
+    {
+        Artisan::call('nd:inhalt-ausgeben', ['--datei' => $this->datei]);
+
+        DB::table('services')->update(['price' => 1]);
+        $entwurf = $this->entwurfNurHier();
+
+        $code = Artisan::call('nd:inhalt-einlesen', [
+            '--datei' => $this->datei,
+            '--nur' => 'services,service_categories',
+            '--force' => true,
+            '--ohne-sicherung' => true,
+        ]);
+
+        $this->assertSame(0, $code, Artisan::output());
+        $this->assertSame(0, DB::table('services')->where('price', 1)->count(), 'Die Leistungen kamen nicht aus der Datei.');
+        $this->assertDatabaseHas('posts', ['id' => $entwurf->id, 'status' => 'draft']);
+    }
+
+    public function test_eine_elterntabelle_geht_nicht_ohne_ihre_kinder(): void
+    {
+        Artisan::call('nd:inhalt-ausgeben', ['--datei' => $this->datei]);
+        $vorher = DB::table('service_categories')->count();
+        DB::table('service_categories')->insert(['slug' => 'nur-hier', 'name' => 'Nur hier', 'position' => 99]);
+
+        $code = Artisan::call('nd:inhalt-einlesen', [
+            '--datei' => $this->datei,
+            '--nur' => 'service_categories',
+            '--force' => true,
+            '--ohne-sicherung' => true,
+        ]);
+
+        $this->assertSame(1, $code);
+        $this->assertStringContainsString('service_categories geht nur zusammen mit services', Artisan::output());
+        $this->assertSame($vorher + 1, DB::table('service_categories')->count(), 'Es wurde trotzdem etwas geändert.');
+    }
+
+    public function test_unbekannte_tabellen_werden_abgewiesen(): void
+    {
+        Artisan::call('nd:inhalt-ausgeben', ['--datei' => $this->datei]);
+
+        $code = Artisan::call('nd:inhalt-einlesen', [
+            '--datei' => $this->datei,
+            '--nur' => 'users',
+            '--force' => true,
+        ]);
+
+        $this->assertSame(1, $code);
+        $this->assertStringContainsString('users gehört nicht zu den Inhaltstabellen', Artisan::output());
+    }
+
+    /*
+     * Der eigentliche Schutz: auch das volle Einlesen löscht Entwürfe, die es
+     * nur hier gibt, nicht mehr stillschweigend – auch nicht mit --force,
+     * denn so läuft es über SSH.
+     */
+    public function test_entwuerfe_die_nur_hier_liegen_halten_das_einlesen_an(): void
+    {
+        Artisan::call('nd:inhalt-ausgeben', ['--datei' => $this->datei]);
+        $entwurf = $this->entwurfNurHier();
+
+        $code = Artisan::call('nd:inhalt-einlesen', ['--datei' => $this->datei, '--force' => true, '--ohne-sicherung' => true]);
+
+        $this->assertSame(1, $code);
+        $this->assertStringContainsString('Entwurf von Sunny', Artisan::output());
+        $this->assertDatabaseHas('posts', ['id' => $entwurf->id]);
+    }
+
+    public function test_ein_anderer_beitrag_mit_derselben_id_schuetzt_den_entwurf_nicht(): void
+    {
+        $entwurf = $this->entwurfNurHier();
+        Artisan::call('nd:inhalt-ausgeben', ['--datei' => $this->datei]);
+
+        // In der Datei trägt dieselbe id einen anderen Beitrag.
+        $daten = json_decode(File::get($this->datei), true);
+        foreach ($daten['tabellen']['posts'] as &$zeile) {
+            if ($zeile['id'] === $entwurf->id) {
+                $zeile['slug'] = 'ein-ganz-anderer-beitrag';
+            }
+        }
+        File::put($this->datei, json_encode($daten));
+
+        $code = Artisan::call('nd:inhalt-einlesen', ['--datei' => $this->datei, '--force' => true, '--ohne-sicherung' => true]);
+
+        $this->assertSame(1, $code);
+        $this->assertDatabaseHas('posts', ['id' => $entwurf->id, 'slug' => 'entwurf-von-sunny']);
+    }
+
+    public function test_entwuerfe_lassen_sich_bewusst_verwerfen(): void
+    {
+        Artisan::call('nd:inhalt-ausgeben', ['--datei' => $this->datei]);
+        $entwurf = $this->entwurfNurHier();
+
+        $code = Artisan::call('nd:inhalt-einlesen', [
+            '--datei' => $this->datei,
+            '--entwuerfe-verwerfen' => true,
+            '--force' => true,
+            '--ohne-sicherung' => true,
+        ]);
+
+        $this->assertSame(0, $code);
+        $this->assertDatabaseMissing('posts', ['id' => $entwurf->id]);
+    }
 }
